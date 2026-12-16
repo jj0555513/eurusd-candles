@@ -59,8 +59,14 @@ def main():
         raise RuntimeError("No valid completed M15 candles")
     age=(now-max(m15))/60
     # Freshness of data is evaluated separately from completeness; weekends can exceed 24h.
-    if age > 4320:
-        raise RuntimeError("M15 source is older than 72h; refusing validated publication")
+    # Trading hours approximation: FX normally opens Sunday 22:00 UTC and closes Friday 22:00 UTC.
+    weekday = dt.datetime.fromtimestamp(now, UTC).weekday()
+    hour = dt.datetime.fromtimestamp(now, UTC).hour
+    market_open = (weekday < 4) or (weekday == 4 and hour < 22) or (weekday == 6 and hour >= 22)
+    freshness_limit = 90 if market_open else 4320
+    fresh = age <= freshness_limit
+    if not fresh:
+        raise RuntimeError(f"STALE_SOURCE: latest M15 is {age:.1f} minutes old (limit {freshness_limit}); refusing validated publication")
     write("M15",m15)
     counts={"M15":len(m15)}
     skipped={}
@@ -76,6 +82,8 @@ def main():
         "m15_age_minutes":round(age,1),
         "counts":counts,
         "excluded_incomplete_buckets":skipped,
+        "market_open_approx":market_open,
+        "freshness_limit_minutes":freshness_limit,
         "status":"PASS",
         "note":"Only complete UTC-aligned buckets with every 15m interval present. D1 UTC is not broker NY-close. Historical gaps excluded; volume often zero. Indicative quotes, not execution prices."
     }
