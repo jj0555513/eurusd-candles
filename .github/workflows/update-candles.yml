@@ -19,6 +19,8 @@ jobs:
           python-version: '3.12'
       - name: Fetch and validate candles
         run: python fetch_candles.py
+      - name: Validate complete candles
+        run: python validate_candles.py
       - name: Commit new candle data
         run: |
           git config user.name "github-actions[bot]"
