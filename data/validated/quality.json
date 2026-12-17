@@ -1,12 +1,12 @@
 {
-  "validated_at_utc": "2026-12-17T09:52:43Z",
+  "validated_at_utc": "2026-12-17T16:31:28Z",
   "source": "Yahoo Finance EURUSD=X M15 via fetch_candles.py",
-  "last_m15_utc": "2026-12-17T09:30:00Z",
-  "m15_age_minutes": 22.7,
+  "last_m15_utc": "2026-12-17T16:15:00Z",
+  "m15_age_minutes": 16.5,
   "counts": {
-    "M15": 5626,
-    "H1": 1399,
-    "H4": 343,
+    "M15": 5653,
+    "H1": 1406,
+    "H4": 345,
     "D1": 46
   },
   "excluded_incomplete_buckets": {
