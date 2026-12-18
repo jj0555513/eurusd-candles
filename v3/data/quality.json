@@ -1,16 +1,16 @@
 {
   "version": "V3",
   "start_utc": "2026-12-17T21:00:00Z",
-  "validated_at_utc": "2026-12-18T09:07:37Z",
+  "validated_at_utc": "2026-12-18T11:29:21Z",
   "status": "WARMUP",
   "freshness_status": "PASS",
   "market_open_approx": true,
   "freshness_limit_minutes": 90,
-  "last_m15_utc": "2026-12-18T08:45:00Z",
-  "m15_age_minutes": 22.6,
+  "last_m15_utc": "2026-12-18T11:00:00Z",
+  "m15_age_minutes": 29.4,
   "counts": {
-    "M15": 48,
-    "H1": 12,
+    "M15": 57,
+    "H1": 14,
     "H4": 2,
     "D1": 0
   },
@@ -42,15 +42,82 @@
     "attempts": [
       {
         "host": "query1",
-        "count": 48,
-        "latest": "2026-12-18T08:45:00Z"
+        "count": 57,
+        "latest": "2026-12-18T11:00:00Z"
       }
     ],
     "source_responded": true,
-    "source_latest": "2026-12-18T08:45:00Z",
+    "source_latest": "2026-12-18T11:00:00Z",
     "revisions_not_overwritten": 0,
-    "new_rows": 0
+    "new_rows": 9,
+    "independent_reference": {
+      "provider": "Dukascopy",
+      "documentation_url": "https://wiki.dukascopy.com/en/development/data-export",
+      "attempts": [
+        {
+          "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/18/03h_ticks.bi5",
+          "state": "UNAVAILABLE",
+          "error": "TimeoutError: The read operation timed out"
+        },
+        {
+          "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/18/04h_ticks.bi5",
+          "state": "UNAVAILABLE",
+          "error": "TimeoutError: The read operation timed out"
+        },
+        {
+          "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/18/05h_ticks.bi5",
+          "state": "UNAVAILABLE",
+          "error": "TimeoutError: The read operation timed out"
+        },
+        {
+          "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/18/06h_ticks.bi5",
+          "state": "UNAVAILABLE",
+          "error": "TimeoutError: The read operation timed out"
+        },
+        {
+          "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/18/07h_ticks.bi5",
+          "state": "UNAVAILABLE",
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        },
+        {
+          "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/18/08h_ticks.bi5",
+          "state": "UNAVAILABLE",
+          "error": "TimeoutError: The read operation timed out"
+        },
+        {
+          "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/18/09h_ticks.bi5",
+          "state": "UNAVAILABLE",
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        },
+        {
+          "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/18/10h_ticks.bi5",
+          "state": "UNAVAILABLE",
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "count": 0,
+      "new_rows": 0,
+      "latest_utc": null,
+      "source_latest_utc": null,
+      "source_responded": false,
+      "price_basis": "midpoint, tick-derived; volume not comparable",
+      "checked_at_utc": "2026-12-18T11:29:21Z",
+      "overlap": {
+        "overlap_count": 0,
+        "median_close_difference_pips": null,
+        "max_close_difference_pips": null,
+        "qualified": false,
+        "thresholds": {
+          "min_overlap": 8,
+          "median_max_pips": 5.0,
+          "single_max_pips": 15.0
+        }
+      },
+      "source_age_minutes": null,
+      "status": "UNAVAILABLE",
+      "fallback_rows_added": 0
+    }
   },
-  "source": "Yahoo Finance indicative feed, two hostnames, one provider",
+  "source": "Yahoo Finance indicative; qualified Dukascopy midpoint gap fallback when available",
   "note": "Full UTC buckets only; NY 17:00 FX session approximation, holidays not inferred. No synthetic fills or pre-V3 history."
 }

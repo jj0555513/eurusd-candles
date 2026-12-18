@@ -3,16 +3,16 @@
   "quality": {
     "version": "V3",
     "start_utc": "2026-12-17T21:00:00Z",
-    "validated_at_utc": "2026-12-18T09:07:37Z",
+    "validated_at_utc": "2026-12-18T11:29:21Z",
     "status": "WARMUP",
     "freshness_status": "PASS",
     "market_open_approx": true,
     "freshness_limit_minutes": 90,
-    "last_m15_utc": "2026-12-18T08:45:00Z",
-    "m15_age_minutes": 22.6,
+    "last_m15_utc": "2026-12-18T11:00:00Z",
+    "m15_age_minutes": 29.4,
     "counts": {
-      "M15": 48,
-      "H1": 12,
+      "M15": 57,
+      "H1": 14,
       "H4": 2,
       "D1": 0
     },
@@ -44,16 +44,83 @@
       "attempts": [
         {
           "host": "query1",
-          "count": 48,
-          "latest": "2026-12-18T08:45:00Z"
+          "count": 57,
+          "latest": "2026-12-18T11:00:00Z"
         }
       ],
       "source_responded": true,
-      "source_latest": "2026-12-18T08:45:00Z",
+      "source_latest": "2026-12-18T11:00:00Z",
       "revisions_not_overwritten": 0,
-      "new_rows": 0
+      "new_rows": 9,
+      "independent_reference": {
+        "provider": "Dukascopy",
+        "documentation_url": "https://wiki.dukascopy.com/en/development/data-export",
+        "attempts": [
+          {
+            "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/18/03h_ticks.bi5",
+            "state": "UNAVAILABLE",
+            "error": "TimeoutError: The read operation timed out"
+          },
+          {
+            "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/18/04h_ticks.bi5",
+            "state": "UNAVAILABLE",
+            "error": "TimeoutError: The read operation timed out"
+          },
+          {
+            "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/18/05h_ticks.bi5",
+            "state": "UNAVAILABLE",
+            "error": "TimeoutError: The read operation timed out"
+          },
+          {
+            "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/18/06h_ticks.bi5",
+            "state": "UNAVAILABLE",
+            "error": "TimeoutError: The read operation timed out"
+          },
+          {
+            "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/18/07h_ticks.bi5",
+            "state": "UNAVAILABLE",
+            "error": "HTTPError: HTTP Error 503: Service Unavailable"
+          },
+          {
+            "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/18/08h_ticks.bi5",
+            "state": "UNAVAILABLE",
+            "error": "TimeoutError: The read operation timed out"
+          },
+          {
+            "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/18/09h_ticks.bi5",
+            "state": "UNAVAILABLE",
+            "error": "HTTPError: HTTP Error 503: Service Unavailable"
+          },
+          {
+            "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/18/10h_ticks.bi5",
+            "state": "UNAVAILABLE",
+            "error": "HTTPError: HTTP Error 503: Service Unavailable"
+          }
+        ],
+        "count": 0,
+        "new_rows": 0,
+        "latest_utc": null,
+        "source_latest_utc": null,
+        "source_responded": false,
+        "price_basis": "midpoint, tick-derived; volume not comparable",
+        "checked_at_utc": "2026-12-18T11:29:21Z",
+        "overlap": {
+          "overlap_count": 0,
+          "median_close_difference_pips": null,
+          "max_close_difference_pips": null,
+          "qualified": false,
+          "thresholds": {
+            "min_overlap": 8,
+            "median_max_pips": 5.0,
+            "single_max_pips": 15.0
+          }
+        },
+        "source_age_minutes": null,
+        "status": "UNAVAILABLE",
+        "fallback_rows_added": 0
+      }
     },
-    "source": "Yahoo Finance indicative feed, two hostnames, one provider",
+    "source": "Yahoo Finance indicative; qualified Dukascopy midpoint gap fallback when available",
     "note": "Full UTC buckets only; NY 17:00 FX session approximation, holidays not inferred. No synthetic fills or pre-V3 history."
   },
   "frames": {
@@ -537,6 +604,96 @@
         "volume": 0.0,
         "first_seen_utc": "2026-12-18T09:04:59Z",
         "provider": "yahoo:query1"
+      },
+      {
+        "timestamp_utc": "2026-12-18T09:00:00Z",
+        "open": 1.071926236152649,
+        "high": 1.0725010633468628,
+        "low": 1.0716965198516846,
+        "close": 1.0722709894180298,
+        "volume": 0.0,
+        "first_seen_utc": "2026-12-18T11:28:57Z",
+        "provider": "yahoo:query1"
+      },
+      {
+        "timestamp_utc": "2026-12-18T09:15:00Z",
+        "open": 1.0722709894180298,
+        "high": 1.0725010633468628,
+        "low": 1.0720411539077759,
+        "close": 1.0725010633468628,
+        "volume": 0.0,
+        "first_seen_utc": "2026-12-18T11:28:57Z",
+        "provider": "yahoo:query1"
+      },
+      {
+        "timestamp_utc": "2026-12-18T09:30:00Z",
+        "open": 1.0725010633468628,
+        "high": 1.0726161003112793,
+        "low": 1.0723860263824463,
+        "close": 1.0725010633468628,
+        "volume": 0.0,
+        "first_seen_utc": "2026-12-18T11:28:57Z",
+        "provider": "yahoo:query1"
+      },
+      {
+        "timestamp_utc": "2026-12-18T09:45:00Z",
+        "open": 1.0726161003112793,
+        "high": 1.072961449623108,
+        "low": 1.0725010633468628,
+        "close": 1.072961449623108,
+        "volume": 0.0,
+        "first_seen_utc": "2026-12-18T11:28:57Z",
+        "provider": "yahoo:query1"
+      },
+      {
+        "timestamp_utc": "2026-12-18T10:00:00Z",
+        "open": 1.0730764865875244,
+        "high": 1.0730764865875244,
+        "low": 1.071926236152649,
+        "close": 1.071926236152649,
+        "volume": 0.0,
+        "first_seen_utc": "2026-12-18T11:28:57Z",
+        "provider": "yahoo:query1"
+      },
+      {
+        "timestamp_utc": "2026-12-18T10:15:00Z",
+        "open": 1.0720411539077759,
+        "high": 1.0723860263824463,
+        "low": 1.071926236152649,
+        "close": 1.0723860263824463,
+        "volume": 0.0,
+        "first_seen_utc": "2026-12-18T11:28:57Z",
+        "provider": "yahoo:query1"
+      },
+      {
+        "timestamp_utc": "2026-12-18T10:30:00Z",
+        "open": 1.0725010633468628,
+        "high": 1.0725010633468628,
+        "low": 1.0720411539077759,
+        "close": 1.0720411539077759,
+        "volume": 0.0,
+        "first_seen_utc": "2026-12-18T11:28:57Z",
+        "provider": "yahoo:query1"
+      },
+      {
+        "timestamp_utc": "2026-12-18T10:45:00Z",
+        "open": 1.0722709894180298,
+        "high": 1.0722709894180298,
+        "low": 1.071926236152649,
+        "close": 1.071926236152649,
+        "volume": 0.0,
+        "first_seen_utc": "2026-12-18T11:28:57Z",
+        "provider": "yahoo:query1"
+      },
+      {
+        "timestamp_utc": "2026-12-18T11:00:00Z",
+        "open": 1.0720411539077759,
+        "high": 1.0722709894180298,
+        "low": 1.071926236152649,
+        "close": 1.0720411539077759,
+        "volume": 0.0,
+        "first_seen_utc": "2026-12-18T11:28:57Z",
+        "provider": "yahoo:query1"
       }
     ],
     "H1": [
@@ -548,7 +705,7 @@
         "close": 1.07284629,
         "volume": 0.0,
         "first_seen_utc": "2026-12-18T09:04:59Z",
-        "provider": "yahoo:aggregate"
+        "provider": "v3:aggregate:yahoo"
       },
       {
         "timestamp_utc": "2026-12-17T22:00:00Z",
@@ -558,7 +715,7 @@
         "close": 1.07411385,
         "volume": 0.0,
         "first_seen_utc": "2026-12-18T09:04:59Z",
-        "provider": "yahoo:aggregate"
+        "provider": "v3:aggregate:yahoo"
       },
       {
         "timestamp_utc": "2026-12-17T23:00:00Z",
@@ -568,7 +725,7 @@
         "close": 1.07330692,
         "volume": 0.0,
         "first_seen_utc": "2026-12-18T09:04:59Z",
-        "provider": "yahoo:aggregate"
+        "provider": "v3:aggregate:yahoo"
       },
       {
         "timestamp_utc": "2026-12-18T00:00:00Z",
@@ -578,7 +735,7 @@
         "close": 1.07342207,
         "volume": 0.0,
         "first_seen_utc": "2026-12-18T09:04:59Z",
-        "provider": "yahoo:aggregate"
+        "provider": "v3:aggregate:yahoo"
       },
       {
         "timestamp_utc": "2026-12-18T01:00:00Z",
@@ -588,7 +745,7 @@
         "close": 1.0737679,
         "volume": 0.0,
         "first_seen_utc": "2026-12-18T09:04:59Z",
-        "provider": "yahoo:aggregate"
+        "provider": "v3:aggregate:yahoo"
       },
       {
         "timestamp_utc": "2026-12-18T02:00:00Z",
@@ -598,7 +755,7 @@
         "close": 1.07342207,
         "volume": 0.0,
         "first_seen_utc": "2026-12-18T09:04:59Z",
-        "provider": "yahoo:aggregate"
+        "provider": "v3:aggregate:yahoo"
       },
       {
         "timestamp_utc": "2026-12-18T03:00:00Z",
@@ -608,7 +765,7 @@
         "close": 1.07330692,
         "volume": 0.0,
         "first_seen_utc": "2026-12-18T09:04:59Z",
-        "provider": "yahoo:aggregate"
+        "provider": "v3:aggregate:yahoo"
       },
       {
         "timestamp_utc": "2026-12-18T04:00:00Z",
@@ -618,7 +775,7 @@
         "close": 1.07330692,
         "volume": 0.0,
         "first_seen_utc": "2026-12-18T09:04:59Z",
-        "provider": "yahoo:aggregate"
+        "provider": "v3:aggregate:yahoo"
       },
       {
         "timestamp_utc": "2026-12-18T05:00:00Z",
@@ -628,7 +785,7 @@
         "close": 1.07388318,
         "volume": 0.0,
         "first_seen_utc": "2026-12-18T09:04:59Z",
-        "provider": "yahoo:aggregate"
+        "provider": "v3:aggregate:yahoo"
       },
       {
         "timestamp_utc": "2026-12-18T06:00:00Z",
@@ -638,7 +795,7 @@
         "close": 1.07388318,
         "volume": 0.0,
         "first_seen_utc": "2026-12-18T09:04:59Z",
-        "provider": "yahoo:aggregate"
+        "provider": "v3:aggregate:yahoo"
       },
       {
         "timestamp_utc": "2026-12-18T07:00:00Z",
@@ -648,7 +805,7 @@
         "close": 1.0726161,
         "volume": 0.0,
         "first_seen_utc": "2026-12-18T09:04:59Z",
-        "provider": "yahoo:aggregate"
+        "provider": "v3:aggregate:yahoo"
       },
       {
         "timestamp_utc": "2026-12-18T08:00:00Z",
@@ -658,7 +815,27 @@
         "close": 1.07204115,
         "volume": 0.0,
         "first_seen_utc": "2026-12-18T09:04:59Z",
-        "provider": "yahoo:aggregate"
+        "provider": "v3:aggregate:yahoo"
+      },
+      {
+        "timestamp_utc": "2026-12-18T09:00:00Z",
+        "open": 1.071926236152649,
+        "high": 1.072961449623108,
+        "low": 1.0716965198516846,
+        "close": 1.072961449623108,
+        "volume": 0.0,
+        "first_seen_utc": "2026-12-18T11:28:57Z",
+        "provider": "v3:aggregate:yahoo"
+      },
+      {
+        "timestamp_utc": "2026-12-18T10:00:00Z",
+        "open": 1.0730764865875244,
+        "high": 1.0730764865875244,
+        "low": 1.071926236152649,
+        "close": 1.071926236152649,
+        "volume": 0.0,
+        "first_seen_utc": "2026-12-18T11:28:57Z",
+        "provider": "v3:aggregate:yahoo"
       }
     ],
     "H4": [
@@ -670,7 +847,7 @@
         "close": 1.07330692,
         "volume": 0.0,
         "first_seen_utc": "2026-12-18T09:04:59Z",
-        "provider": "yahoo:aggregate"
+        "provider": "v3:aggregate:yahoo"
       },
       {
         "timestamp_utc": "2026-12-18T04:00:00Z",
@@ -680,27 +857,27 @@
         "close": 1.0726161,
         "volume": 0.0,
         "first_seen_utc": "2026-12-18T09:04:59Z",
-        "provider": "yahoo:aggregate"
+        "provider": "v3:aggregate:yahoo"
       }
     ],
     "D1": []
   },
   "comparisons": {
     "GBPUSD": {
-      "latest": "2026-12-18T08:45:00Z",
-      "age_minutes": 22.6,
+      "latest": "2026-12-18T11:00:00Z",
+      "age_minutes": 29.4,
       "collection": {
         "attempts": [
           {
             "host": "query1",
-            "count": 48,
-            "latest": "2026-12-18T08:45:00Z"
+            "count": 57,
+            "latest": "2026-12-18T11:00:00Z"
           }
         ],
         "source_responded": true,
-        "source_latest": "2026-12-18T08:45:00Z",
+        "source_latest": "2026-12-18T11:00:00Z",
         "revisions_not_overwritten": 0,
-        "new_rows": 0
+        "new_rows": 9
       },
       "bars": [
         {
@@ -1182,24 +1359,114 @@
           "volume": 0.0,
           "first_seen_utc": "2026-12-18T09:04:59Z",
           "provider": "yahoo:query1"
+        },
+        {
+          "timestamp_utc": "2026-12-18T09:00:00Z",
+          "open": 1.2778409719467163,
+          "high": 1.2786742448806763,
+          "low": 1.2775144577026367,
+          "close": 1.2784126996994019,
+          "volume": 0.0,
+          "first_seen_utc": "2026-12-18T11:28:57Z",
+          "provider": "yahoo:query1"
+        },
+        {
+          "timestamp_utc": "2026-12-18T09:15:00Z",
+          "open": 1.2784126996994019,
+          "high": 1.278756022453308,
+          "low": 1.2782330513000488,
+          "close": 1.278756022453308,
+          "volume": 0.0,
+          "first_seen_utc": "2026-12-18T11:28:57Z",
+          "provider": "yahoo:query1"
+        },
+        {
+          "timestamp_utc": "2026-12-18T09:30:00Z",
+          "open": 1.278805136680603,
+          "high": 1.278805136680603,
+          "low": 1.2784780263900757,
+          "close": 1.278592586517334,
+          "volume": 0.0,
+          "first_seen_utc": "2026-12-18T11:28:57Z",
+          "provider": "yahoo:query1"
+        },
+        {
+          "timestamp_utc": "2026-12-18T09:45:00Z",
+          "open": 1.278821349143982,
+          "high": 1.2793776988983154,
+          "low": 1.2785271406173706,
+          "close": 1.279344916343689,
+          "volume": 0.0,
+          "first_seen_utc": "2026-12-18T11:28:57Z",
+          "provider": "yahoo:query1"
+        },
+        {
+          "timestamp_utc": "2026-12-18T10:00:00Z",
+          "open": 1.2794759273529053,
+          "high": 1.2794759273529053,
+          "low": 1.2779879570007324,
+          "close": 1.2779879570007324,
+          "volume": 0.0,
+          "first_seen_utc": "2026-12-18T11:28:57Z",
+          "provider": "yahoo:query1"
+        },
+        {
+          "timestamp_utc": "2026-12-18T10:15:00Z",
+          "open": 1.2779879570007324,
+          "high": 1.2783310413360596,
+          "low": 1.2778409719467163,
+          "close": 1.2783310413360596,
+          "volume": 0.0,
+          "first_seen_utc": "2026-12-18T11:28:57Z",
+          "provider": "yahoo:query1"
+        },
+        {
+          "timestamp_utc": "2026-12-18T10:30:00Z",
+          "open": 1.2785271406173706,
+          "high": 1.2791650295257568,
+          "low": 1.278380036354065,
+          "close": 1.2791650295257568,
+          "volume": 0.0,
+          "first_seen_utc": "2026-12-18T11:28:57Z",
+          "provider": "yahoo:query1"
+        },
+        {
+          "timestamp_utc": "2026-12-18T10:45:00Z",
+          "open": 1.2794268131256104,
+          "high": 1.2797870635986328,
+          "low": 1.2791485786437988,
+          "close": 1.2797214984893799,
+          "volume": 0.0,
+          "first_seen_utc": "2026-12-18T11:28:57Z",
+          "provider": "yahoo:query1"
+        },
+        {
+          "timestamp_utc": "2026-12-18T11:00:00Z",
+          "open": 1.279606819152832,
+          "high": 1.2799345254898071,
+          "low": 1.2791157960891724,
+          "close": 1.2792794704437256,
+          "volume": 0.0,
+          "first_seen_utc": "2026-12-18T11:28:57Z",
+          "provider": "yahoo:query1"
         }
       ]
     },
     "DXY": {
-      "latest": "2026-12-18T08:45:00Z",
-      "age_minutes": 22.6,
+      "latest": "2026-12-18T11:00:00Z",
+      "age_minutes": 29.4,
       "collection": {
         "attempts": [
           {
             "host": "query1",
-            "count": 40,
-            "latest": "2026-12-18T08:45:00Z"
+            "count": 51,
+            "latest": "2026-12-18T11:00:00Z"
           }
         ],
         "source_responded": true,
-        "source_latest": "2026-12-18T08:45:00Z",
-        "revisions_not_overwritten": 2,
-        "new_rows": 0
+        "source_latest": "2026-12-18T11:00:00Z",
+        "revisions_not_overwritten": 1,
+        "new_rows": 9
       },
       "bars": [
         {
@@ -1620,6 +1887,96 @@
           "close": 106.08100128,
           "volume": 0.0,
           "first_seen_utc": "2026-12-18T09:04:59Z",
+          "provider": "yahoo:query1"
+        },
+        {
+          "timestamp_utc": "2026-12-18T09:00:00Z",
+          "open": 106.09500122070312,
+          "high": 106.14800262451172,
+          "low": 106.0530014038086,
+          "close": 106.08999633789062,
+          "volume": 0.0,
+          "first_seen_utc": "2026-12-18T11:28:57Z",
+          "provider": "yahoo:query1"
+        },
+        {
+          "timestamp_utc": "2026-12-18T09:15:00Z",
+          "open": 106.08999633789062,
+          "high": 106.11499786376953,
+          "low": 106.06900024414062,
+          "close": 106.06900024414062,
+          "volume": 0.0,
+          "first_seen_utc": "2026-12-18T11:28:57Z",
+          "provider": "yahoo:query1"
+        },
+        {
+          "timestamp_utc": "2026-12-18T09:30:00Z",
+          "open": 106.06800079345703,
+          "high": 106.08499908447266,
+          "low": 106.05999755859375,
+          "close": 106.0780029296875,
+          "volume": 0.0,
+          "first_seen_utc": "2026-12-18T11:28:57Z",
+          "provider": "yahoo:query1"
+        },
+        {
+          "timestamp_utc": "2026-12-18T09:45:00Z",
+          "open": 106.0770034790039,
+          "high": 106.08999633789062,
+          "low": 106.03700256347656,
+          "close": 106.04000091552734,
+          "volume": 0.0,
+          "first_seen_utc": "2026-12-18T11:28:57Z",
+          "provider": "yahoo:query1"
+        },
+        {
+          "timestamp_utc": "2026-12-18T10:00:00Z",
+          "open": 106.03900146484375,
+          "high": 106.13800048828125,
+          "low": 106.02400207519531,
+          "close": 106.1259994506836,
+          "volume": 0.0,
+          "first_seen_utc": "2026-12-18T11:28:57Z",
+          "provider": "yahoo:query1"
+        },
+        {
+          "timestamp_utc": "2026-12-18T10:15:00Z",
+          "open": 106.12699890136719,
+          "high": 106.13099670410156,
+          "low": 106.08899688720703,
+          "close": 106.09100341796875,
+          "volume": 0.0,
+          "first_seen_utc": "2026-12-18T11:28:57Z",
+          "provider": "yahoo:query1"
+        },
+        {
+          "timestamp_utc": "2026-12-18T10:30:00Z",
+          "open": 106.08999633789062,
+          "high": 106.10800170898438,
+          "low": 106.0780029296875,
+          "close": 106.10199737548828,
+          "volume": 0.0,
+          "first_seen_utc": "2026-12-18T11:28:57Z",
+          "provider": "yahoo:query1"
+        },
+        {
+          "timestamp_utc": "2026-12-18T10:45:00Z",
+          "open": 106.10099792480469,
+          "high": 106.11000061035156,
+          "low": 106.08000183105469,
+          "close": 106.09500122070312,
+          "volume": 0.0,
+          "first_seen_utc": "2026-12-18T11:28:57Z",
+          "provider": "yahoo:query1"
+        },
+        {
+          "timestamp_utc": "2026-12-18T11:00:00Z",
+          "open": 106.09600067138672,
+          "high": 106.11499786376953,
+          "low": 106.072998046875,
+          "close": 106.10900115966797,
+          "volume": 0.0,
+          "first_seen_utc": "2026-12-18T11:28:57Z",
           "provider": "yahoo:query1"
         }
       ]
