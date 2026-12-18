@@ -47,7 +47,8 @@ jobs:
           from v3_macro import run
           path=p.DATA/"macro.json"
           try:
-              elapsed=time.time()-p.stamp(json.loads(path.read_text())["retrieved_at_utc"])
+              cached=json.loads(path.read_text())
+              elapsed=time.time()-p.stamp(cached["retrieved_at_utc"]) if cached.get("collector_revision")==2 else 3600
           except Exception:
               elapsed=3600
           if elapsed>=3600: run()
