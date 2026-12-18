@@ -1,0 +1,196 @@
+{
+  "version": "V3",
+  "retrieved_at_utc": "2026-12-18T09:05:35Z",
+  "sources": {
+    "US2Y": {
+      "status": "UNAVAILABLE",
+      "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2&cosd=2026-11-03",
+      "errors": [
+        "TimeoutError: The read operation timed out",
+        "TimeoutError: The read operation timed out"
+      ]
+    },
+    "US10Y": {
+      "status": "UNAVAILABLE",
+      "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2026-11-03",
+      "errors": [
+        "TimeoutError: The read operation timed out",
+        "TimeoutError: The read operation timed out"
+      ]
+    },
+    "DE2Y": {
+      "status": "OK",
+      "source": "https://api.statistiken.bundesbank.de/rest/data/BBSSY/D.REN.EUR.A610.000000WT0202.A?format=csv&lang=en&startPeriod=2026-11-03",
+      "observed_at_utc": "2026-12-18T09:04:59Z",
+      "rows": [
+        {
+          "date": "2026-11-27",
+          "percent": 3.07
+        },
+        {
+          "date": "2026-11-30",
+          "percent": 3.06
+        },
+        {
+          "date": "2026-12-01",
+          "percent": 3.08
+        },
+        {
+          "date": "2026-12-02",
+          "percent": 3.14
+        },
+        {
+          "date": "2026-12-03",
+          "percent": 3.09
+        },
+        {
+          "date": "2026-12-04",
+          "percent": 3.05
+        },
+        {
+          "date": "2026-12-07",
+          "percent": 3.03
+        },
+        {
+          "date": "2026-12-08",
+          "percent": 3.03
+        },
+        {
+          "date": "2026-12-09",
+          "percent": 3.0
+        },
+        {
+          "date": "2026-12-10",
+          "percent": 3.02
+        },
+        {
+          "date": "2026-12-11",
+          "percent": 2.96
+        },
+        {
+          "date": "2026-12-14",
+          "percent": 2.97
+        },
+        {
+          "date": "2026-12-15",
+          "percent": 2.94
+        },
+        {
+          "date": "2026-12-16",
+          "percent": 2.92
+        },
+        {
+          "date": "2026-12-17",
+          "percent": 2.97
+        }
+      ]
+    },
+    "DE10Y": {
+      "status": "OK",
+      "source": "https://api.statistiken.bundesbank.de/rest/data/BBSSY/D.REN.EUR.A630.000000WT1010.A?format=csv&lang=en&startPeriod=2026-11-03",
+      "observed_at_utc": "2026-12-18T09:04:59Z",
+      "rows": [
+        {
+          "date": "2026-11-27",
+          "percent": 3.29
+        },
+        {
+          "date": "2026-11-30",
+          "percent": 3.26
+        },
+        {
+          "date": "2026-12-01",
+          "percent": 3.28
+        },
+        {
+          "date": "2026-12-02",
+          "percent": 3.33
+        },
+        {
+          "date": "2026-12-03",
+          "percent": 3.28
+        },
+        {
+          "date": "2026-12-04",
+          "percent": 3.24
+        },
+        {
+          "date": "2026-12-07",
+          "percent": 3.22
+        },
+        {
+          "date": "2026-12-08",
+          "percent": 3.21
+        },
+        {
+          "date": "2026-12-09",
+          "percent": 3.17
+        },
+        {
+          "date": "2026-12-10",
+          "percent": 3.17
+        },
+        {
+          "date": "2026-12-11",
+          "percent": 3.13
+        },
+        {
+          "date": "2026-12-14",
+          "percent": 3.12
+        },
+        {
+          "date": "2026-12-15",
+          "percent": 3.1
+        },
+        {
+          "date": "2026-12-16",
+          "percent": 3.09
+        },
+        {
+          "date": "2026-12-17",
+          "percent": 3.14
+        }
+      ]
+    },
+    "COT": {
+      "status": "OK",
+      "source": "https://publicreporting.cftc.gov/resource/6dca-aqww.json?%24where=cftc_contract_market_code%3D%27099741%27&%24order=report_date_as_yyyy_mm_dd+DESC&%24limit=4",
+      "observed_at_utc": "2026-12-18T09:04:59Z",
+      "rows": [
+        {
+          "positions_date": "2026-12-14",
+          "long": 229396,
+          "short": 305151,
+          "net": -75755,
+          "publication_time": null,
+          "classification": "Legacy futures only / non-commercial"
+        },
+        {
+          "positions_date": "2026-12-08",
+          "long": 216989,
+          "short": 299505,
+          "net": -82516,
+          "publication_time": null,
+          "classification": "Legacy futures only / non-commercial"
+        },
+        {
+          "positions_date": "2026-12-01",
+          "long": 237157,
+          "short": 332251,
+          "net": -95094,
+          "publication_time": null,
+          "classification": "Legacy futures only / non-commercial"
+        },
+        {
+          "positions_date": "2026-11-24",
+          "long": 233159,
+          "short": 356063,
+          "net": -122904,
+          "publication_time": null,
+          "classification": "Legacy futures only / non-commercial"
+        }
+      ]
+    }
+  },
+  "note": "Daily observations and weekly COT, not live yields. COT publication timestamp not inferred. News and central bank releases verified separately by scheduled task."
+}

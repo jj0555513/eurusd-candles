@@ -1,0 +1,56 @@
+{
+  "version": "V3",
+  "start_utc": "2026-12-17T21:00:00Z",
+  "validated_at_utc": "2026-12-18T09:04:59Z",
+  "status": "WARMUP",
+  "freshness_status": "PASS",
+  "market_open_approx": true,
+  "freshness_limit_minutes": 90,
+  "last_m15_utc": "2026-12-18T08:45:00Z",
+  "m15_age_minutes": 20.0,
+  "counts": {
+    "M15": 48,
+    "H1": 12,
+    "H4": 2,
+    "D1": 0
+  },
+  "minimum_bars": {
+    "M15": 16,
+    "H1": 8,
+    "H4": 4,
+    "D1": 2
+  },
+  "warmup_frames": [
+    "H4",
+    "D1"
+  ],
+  "errors": [],
+  "missing_open_session_m15": 0,
+  "recent_missing_open_session_m15": 0,
+  "recent_gap_timestamps": [],
+  "excluded_incomplete_buckets": {
+    "H1": 0,
+    "H4": 0,
+    "D1": 0
+  },
+  "excluded_session_edges": {
+    "H1": 0,
+    "H4": 1,
+    "D1": 1
+  },
+  "collection": {
+    "attempts": [
+      {
+        "host": "query1",
+        "count": 48,
+        "latest": "2026-12-18T08:45:00Z"
+      }
+    ],
+    "source_responded": true,
+    "source_latest": "2026-12-18T08:45:00Z",
+    "revisions_not_overwritten": 0,
+    "new_rows": 48
+  },
+  "source": "Yahoo Finance indicative feed, two hostnames, one provider",
+  "note": "Full UTC buckets only; NY 17:00 FX session approximation, holidays not inferred. No synthetic fills or pre-V3 history."
+}

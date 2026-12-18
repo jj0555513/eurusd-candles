@@ -1,0 +1,41 @@
+{
+  "version": "V3",
+  "evaluated_at_utc": "2026-12-18T09:04:59Z",
+  "records": 0,
+  "invalid_records": [],
+  "summary": {
+    "4": {
+      "scored": 0,
+      "abstained": 0,
+      "pending": 0,
+      "pending_gap": 0,
+      "unscored_gap": 0,
+      "unscored_closed_market": 0,
+      "direction_accuracy": null,
+      "mean_simulated_net_pips": null
+    },
+    "12": {
+      "scored": 0,
+      "abstained": 0,
+      "pending": 0,
+      "pending_gap": 0,
+      "unscored_gap": 0,
+      "unscored_closed_market": 0,
+      "direction_accuracy": null,
+      "mean_simulated_net_pips": null
+    },
+    "24": {
+      "scored": 0,
+      "abstained": 0,
+      "pending": 0,
+      "pending_gap": 0,
+      "unscored_gap": 0,
+      "unscored_closed_market": 0,
+      "direction_accuracy": null,
+      "mean_simulated_net_pips": null
+    }
+  },
+  "cost_pips_assumed": 2.0,
+  "note": "Overlapping horizons are separate direction checks, not trading account returns.",
+  "recent_results": []
+}
