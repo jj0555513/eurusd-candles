@@ -1,0 +1,117 @@
+{
+  "version": "V3",
+  "model": "central_v3",
+  "issued_utc": "2026-12-18T09:25:49Z",
+  "directions": {
+    "4": "WAIT",
+    "12": "WAIT",
+    "24": "WAIT"
+  },
+  "quality_status": "WARMUP",
+  "rationale": "Fresh M15 but H4 and D1 history insufficient; no evaluated directional forecasts or backtest trades.",
+  "missing": [
+    "H4/D1 warmup",
+    "US CPI and payroll actuals not verified",
+    "COT publication timestamp",
+    "independent candle provider",
+    "independent timestamped live quote"
+  ],
+  "facts": [
+    {
+      "name": "EURUSD",
+      "value": 1.07204115,
+      "unit": "USD/EUR",
+      "observation_time": "2026-12-18T09:00:00Z",
+      "source_url": "https://github.com/jj0555513/eurusd-candles/blob/main/v3/data/snapshot.json",
+      "retrieved_utc": "2026-12-18T09:25:49Z"
+    },
+    {
+      "name": "GBPUSD",
+      "value": 1.27813494,
+      "unit": "USD/GBP",
+      "observation_time": "2026-12-18T09:00:00Z",
+      "source_url": "https://github.com/jj0555513/eurusd-candles/blob/main/v3/data/snapshot.json",
+      "retrieved_utc": "2026-12-18T09:25:49Z"
+    },
+    {
+      "name": "DXY",
+      "value": 106.08100128,
+      "unit": "index",
+      "observation_time": "2026-12-18T09:00:00Z",
+      "source_url": "https://github.com/jj0555513/eurusd-candles/blob/main/v3/data/snapshot.json",
+      "retrieved_utc": "2026-12-18T09:25:49Z"
+    },
+    {
+      "name": "US2Y",
+      "value": 4.81,
+      "unit": "percent",
+      "observation_time": "2026-12-17",
+      "source_url": "https://www.treas.gov/",
+      "retrieved_utc": "2026-12-18T09:25:49Z"
+    },
+    {
+      "name": "US10Y",
+      "value": 4.99,
+      "unit": "percent",
+      "observation_time": "2026-12-17",
+      "source_url": "https://www.treas.gov/",
+      "retrieved_utc": "2026-12-18T09:25:49Z"
+    },
+    {
+      "name": "DE2Y",
+      "value": 2.97,
+      "unit": "percent",
+      "observation_time": "2026-12-17",
+      "source_url": "https://github.com/jj0555513/eurusd-candles/blob/main/v3/data/macro.json",
+      "retrieved_utc": "2026-12-18T09:25:49Z"
+    },
+    {
+      "name": "DE10Y",
+      "value": 3.14,
+      "unit": "percent",
+      "observation_time": "2026-12-17",
+      "source_url": "https://github.com/jj0555513/eurusd-candles/blob/main/v3/data/macro.json",
+      "retrieved_utc": "2026-12-18T09:25:49Z"
+    },
+    {
+      "name": "COT long",
+      "value": 229396,
+      "unit": "contracts",
+      "observation_time": "2026-12-14",
+      "source_url": "https://www.cftc.gov/dea/futures/deacmesf.htm",
+      "retrieved_utc": "2026-12-18T09:25:49Z"
+    },
+    {
+      "name": "COT short",
+      "value": 305151,
+      "unit": "contracts",
+      "observation_time": "2026-12-14",
+      "source_url": "https://www.cftc.gov/dea/futures/deacmesf.htm",
+      "retrieved_utc": "2026-12-18T09:25:49Z"
+    },
+    {
+      "name": "Fed lower",
+      "value": 4,
+      "unit": "percent",
+      "observation_time": "2026-12-09",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "retrieved_utc": "2026-12-18T09:25:49Z"
+    },
+    {
+      "name": "Fed upper",
+      "value": 4.25,
+      "unit": "percent",
+      "observation_time": "2026-12-09",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "retrieved_utc": "2026-12-18T09:25:49Z"
+    },
+    {
+      "name": "Euro HICP",
+      "value": 3.7,
+      "unit": "percent yoy",
+      "observation_time": "2026-11",
+      "source_url": "https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/2-17122026-ap",
+      "retrieved_utc": "2026-12-18T09:25:49Z"
+    }
+  ]
+}
