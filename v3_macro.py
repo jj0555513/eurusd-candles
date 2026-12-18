@@ -1,5 +1,5 @@
 """Official public rates and COT snapshot; failures explicitly reported."""
-import csv, datetime as dt, io, json, math, re, time, urllib.parse, urllib.request
+import csv, datetime as dt, io, json, math, re, time, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 import v3_pipeline as p
 FRED="https://fred.stlouisfed.org/graph/fredgraph.csv?id="
@@ -46,6 +46,18 @@ def cot(url,now):
         out.append({"positions_date":d,"long":l,"short":s,"net":l-s,"publication_time":None,"classification":"Legacy futures only / non-commercial"})
     if not out: raise ValueError("empty COT response")
     return out
+def treasury_rows(text,field,now):
+    out={}
+    for entry in ET.fromstring(text).iter():
+        if entry.tag.rsplit("}",1)[-1]!="properties": continue
+        vals={x.tag.rsplit("}",1)[-1]:x.text for x in entry}
+        date=(vals.get("NEW_DATE") or "")[:10]
+        try:
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}",date) and date<=p.iso(now)[:10]:
+                out[date]=number(vals[field])
+        except (TypeError,ValueError,KeyError): continue
+    if not out: raise ValueError("no Treasury "+field+" observations")
+    return [{"date":d,"percent":v} for d,v in sorted(out.items())[-15:]]
 def run():
     now=int(time.time()); date=(dt.datetime.fromtimestamp(now,p.UTC)-dt.timedelta(days=45)).date().isoformat()
     specs={"US2Y":(FRED+"DGS2&cosd="+date,rates),"US10Y":(FRED+"DGS10&cosd="+date,rates),
@@ -55,10 +67,24 @@ def run():
     def get(item):
         name,(url,fn)=item; errors=[]
         for _ in range(2):
-            try: return name,{"status":"OK","source":url,"observed_at_utc":p.iso(int(time.time())),"rows":fn(url,now)}
+            try:
+                rows=fn(url,now)
+                return name,{"status":"OK","source":url,"observed_at_utc":p.iso(int(time.time())),"rows":rows}
             except Exception as e: errors.append(type(e).__name__+": "+str(e)[:150])
         return name,{"status":"UNAVAILABLE","source":url,"errors":errors}
     with ThreadPoolExecutor(max_workers=5) as pool: out=dict(pool.map(get,specs.items()))
-    p.js(p.DATA/"macro.json",{"version":"V3","retrieved_at_utc":p.iso(int(time.time())),"sources":out,
+    failed=[n for n in ("US2Y","US10Y") if out[n]["status"]!="OK"]
+    if failed:
+        url="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value="+p.iso(now)[:4]
+        try:
+            raw=download(url)
+            for n in failed:
+                try:
+                    rows=treasury_rows(raw,{"US2Y":"BC_2YEAR","US10Y":"BC_10YEAR"}[n],now)
+                    out[n]={"status":"OK","source":url,"observed_at_utc":p.iso(int(time.time())),"rows":rows,"fallback_from":out[n]}
+                except Exception as e: out[n]["treasury_error"]=str(e)[:150]
+        except Exception as e:
+            for n in failed: out[n]["treasury_error"]=str(e)[:150]
+    p.js(p.DATA/"macro.json",{"version":"V3","collector_revision":2,"retrieved_at_utc":p.iso(int(time.time())),"sources":out,
          "note":"Daily observations and weekly COT, not live yields. COT publication timestamp not inferred. News and central bank releases verified separately by scheduled task."})
 if __name__=="__main__": run()
