@@ -80,4 +80,7 @@ class TestV3(unittest.TestCase):
         self.assertEqual(m.rate_rows("observation_date,DGS2\n2026-12-17,3.2\n2026-12-18,.\n"),{"2026-12-17":3.2})
         self.assertEqual(m.rate_rows("KEY;TIME_PERIOD;OBS_VALUE\nx;2026-12-17;2.1\n"),{"2026-12-17":2.1})
         with self.assertRaises(ValueError): m.rate_rows("unavailable")
+    def test_treasury_xml(self):
+        xml='<feed xmlns:m="urn:m" xmlns:d="urn:d"><entry><m:properties><d:NEW_DATE>2026-12-17T00:00:00</d:NEW_DATE><d:BC_2YEAR>4.8</d:BC_2YEAR><d:BC_10YEAR>5.0</d:BC_10YEAR></m:properties></entry></feed>'
+        self.assertEqual(m.treasury_rows(xml,"BC_2YEAR",N),[{"date":"2026-12-17","percent":4.8}])
 if __name__=="__main__":unittest.main()
