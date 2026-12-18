@@ -79,9 +79,9 @@ def collect(now,old,fetcher=read_hour,clock=time.time):
     # If market is closed, attempt most recent open session hour within 72h.
     if not hours:
         hours=[t for t in range(last_hour,last_hour-72*3600,-3600) if t>=p.START and p.market(t)][:1]
-    def get(t,alternate=False):
+    def get(t,original=False):
         url=hour_url(t)
-        if alternate:url=url.replace(BASE_URL,ALT_BASE)
+        if not original:url=url.replace(BASE_URL,ALT_BASE)
         try:
             rows=decode(fetcher(url),t,now)
             return t,rows,{"source_url":url,"count":len(rows),"state":"OK" if rows else "NO_COMPLETE_BARS"}
@@ -94,10 +94,12 @@ def collect(now,old,fetcher=read_hour,clock=time.time):
             received.update(got)
             for t,v in got.items():
                 if t not in rows: rows[t]=(v,seen,"dukascopy:tick_midpoint")
-    if not received and hours:
-        # Same upstream provider, alternate documented public host, only retry 2 recent hours.
+    failed_recent=[t for t in hours[-2:] if not any(x in received for x in range(t,t+3600,900))]
+    if failed_recent:
+        # Prefer the verified reachable www host; the other hostname is same
+        # upstream and gets only a short retry on recent missing hours.
         with ThreadPoolExecutor(max_workers=2) as pool:
-            for _,got,meta in pool.map(lambda t:get(t,True),hours[-2:]):
+            for _,got,meta in pool.map(lambda t:get(t,True),failed_recent):
                 seen=max(now,int(clock()));attempts.append(meta);received.update(got)
                 for t,v in got.items():
                     if t not in rows:rows[t]=(v,seen,"dukascopy:tick_midpoint")
