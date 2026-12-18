@@ -153,6 +153,9 @@ def run(now=None,fetcher=fetch,clock=time.time,reference_collector=None):
             save(refpath,reference)
             audit_now=max(audit_now,int(clock()))
             rows,meta=independent.reconcile(rows,meta,reference,refmeta,audit_now)
+            if fetcher is fetch:
+                meta["independent_quote"]=independent.quote(audit_now,clock=clock)
+                audit_now=max(audit_now,int(clock()))
         except Exception as exc:
             meta["independent_reference"]={"status":"UNAVAILABLE","error":type(exc).__name__+": "+str(exc)[:150],"fallback_rows_added":0}
     q,frames=audit(rows,meta,audit_now)

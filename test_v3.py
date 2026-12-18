@@ -132,6 +132,13 @@ class TestIndependentAndEconomy(unittest.TestCase):
         self.assertIsNone(e.derive("CPI_YOY",{"2026-11":120,"2025-10":100},"2026-11"))
         self.assertEqual(e.derive("NFP",{"2026-11":100,"2026-10":106},"2026-11"),-6000)
         with self.assertRaises(ValueError):e.parsed_release("access denied","BLS_CPI",N)
+    def test_reference_quote_not_candle(self):
+        import v3_independent as d
+        payload={"symbol":"EURUSD","timestamp":p.iso(N-30),"bid":1.1000,"ask":1.1002,"mid":1.1001,
+                 "source":"MT5 example fixture","marketState":"open","stale":False}
+        self.assertEqual(d.quote(N,lambda url:payload,lambda:N)["status"],"FRESH")
+        self.assertEqual(d.quote(N,lambda url:{**payload,"timestamp":p.iso(N-301)},lambda:N)["status"],"UNAVAILABLE")
+        self.assertEqual(d.quote(N,lambda url:{**payload,"source":"Yahoo Finance"},lambda:N)["status"],"UNAVAILABLE")
     def test_cot_schedule_not_actual(self):
         self.assertEqual(m.cot_schedule("2026-12-14"),"2026-12-16T20:30:00Z")
         self.assertIsNone(m.cot_schedule("2027-01-04"))

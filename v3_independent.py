@@ -1,12 +1,15 @@
 """Independent EURUSD quote reference. No synthetic bars, no paid requests.
 Dukascopy hourly archived tick data; midpoint OHLC, not exchange volume.
 """
-import datetime as dt, lzma, math, statistics, struct, time, urllib.request
+import datetime as dt, json, lzma, math, statistics, struct, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 import v3_pipeline as p
 
 BASE_URL="https://datafeed.dukascopy.com/datafeed/EURUSD/"
 DOC_URL="https://wiki.dukascopy.com/en/development/data-export"
+ALT_BASE="https://www.dukascopy.com/datafeed/EURUSD/"
+LIVE_QUOTE_URL="https://biquote.io/api/EURUSD?allowStale=false"
+QUOTE_DOCS="https://api.biquote.io/docs/"
 MIN_OVERLAP=8
 MAX_MEDIAN_PIPS=5.0
 MAX_SINGLE_PIPS=15.0
@@ -45,6 +48,28 @@ def decode(raw,hour,now):
             out[t]=[o,h,l,c,0.0]
     return out
 
+def quote_json(url):
+    req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0","Accept":"application/json"})
+    with urllib.request.urlopen(req,timeout=12) as r:return json.load(r)
+def quote(now,fetcher=quote_json,clock=time.time):
+    try:
+        x=fetcher(LIVE_QUOTE_URL)
+        observed=p.stamp(x["timestamp"]);retrieved=max(now,int(clock()))
+        bid,ask,mid=(float(x[k]) for k in ("bid","ask","mid"))
+        source=x["source"]
+        if (x.get("symbol")!="EURUSD" or not isinstance(source,str) or not source.strip()
+            or "yahoo" in source.lower() or not all(math.isfinite(v) for v in (bid,ask,mid))
+            or not (.5<bid<=mid<=ask<2) or abs((bid+ask)/2-mid)>0.00001
+            or x.get("stale") is not False or x.get("marketState")!="open"
+            or not p.START<=observed<=retrieved or retrieved-observed>300):
+            raise ValueError("quote stale, closed, invalid, or provenance not independent")
+        return {"status":"FRESH","source_url":LIVE_QUOTE_URL,"provider":source,"observed_utc":p.iso(observed),
+                "retrieved_utc":p.iso(retrieved),"age_seconds":retrieved-observed,"mid":mid,
+                "note":"Single provider indicative quote, not candle, not execution price"}
+    except Exception as e:
+        return {"status":"UNAVAILABLE","source_url":LIVE_QUOTE_URL,"error":type(e).__name__+": "+str(e)[:150],
+                "retrieved_utc":p.iso(max(now,int(clock())))}
+
 def collect(now,old,fetcher=read_hour,clock=time.time):
     # Bound bandwidth. Probe 8 recent *completed* session hours; retry missing
     # intervals as fresh hours roll, never invent gaps or read pre-V3 ticks.
@@ -54,8 +79,9 @@ def collect(now,old,fetcher=read_hour,clock=time.time):
     # If market is closed, attempt most recent open session hour within 72h.
     if not hours:
         hours=[t for t in range(last_hour,last_hour-72*3600,-3600) if t>=p.START and p.market(t)][:1]
-    def get(t):
+    def get(t,alternate=False):
         url=hour_url(t)
+        if alternate:url=url.replace(BASE_URL,ALT_BASE)
         try:
             rows=decode(fetcher(url),t,now)
             return t,rows,{"source_url":url,"count":len(rows),"state":"OK" if rows else "NO_COMPLETE_BARS"}
@@ -68,6 +94,13 @@ def collect(now,old,fetcher=read_hour,clock=time.time):
             received.update(got)
             for t,v in got.items():
                 if t not in rows: rows[t]=(v,seen,"dukascopy:tick_midpoint")
+    if not received and hours:
+        # Same upstream provider, alternate documented public host, only retry 2 recent hours.
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            for _,got,meta in pool.map(lambda t:get(t,True),hours[-2:]):
+                seen=max(now,int(clock()));attempts.append(meta);received.update(got)
+                for t,v in got.items():
+                    if t not in rows:rows[t]=(v,seen,"dukascopy:tick_midpoint")
     latest=max(rows,default=None); newest_response=max(received,default=None)
     return rows,{"provider":"Dukascopy","documentation_url":DOC_URL,"attempts":attempts,
                  "count":len(rows),"new_rows":len(rows)-len(old),
