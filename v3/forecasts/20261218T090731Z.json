@@ -1,0 +1,52 @@
+{
+  "version": "V3",
+  "model": "central_v3",
+  "issued_utc": "2026-12-18T09:07:31Z",
+  "directions": {
+    "4": "WAIT",
+    "12": "WAIT",
+    "24": "WAIT"
+  },
+  "quality_status": "WARMUP",
+  "rationale": "First deployment acceptance check: fresh candles but insufficient H4 and D1 history. Research abstention, not a direction forecast.",
+  "missing": [
+    "H4 and D1 warm-up",
+    "US2Y and US10Y automatic retrieval pending fallback",
+    "Independent OHLC provider not verified",
+    "News and policy source checks not performed in this deployment check"
+  ],
+  "facts": [
+    {
+      "name": "EURUSD_M15_close",
+      "value": 1.0720411539077759,
+      "unit": "USD per EUR",
+      "observation_time": "2026-12-18T09:00:00Z",
+      "source_url": "https://github.com/jj0555513/eurusd-candles/blob/main/v3/data/EURUSD_M15.csv",
+      "retrieved_utc": "2026-12-18T09:04:59Z"
+    },
+    {
+      "name": "DE2Y",
+      "value": 2.97,
+      "unit": "percent",
+      "observation_time": "2026-12-17",
+      "source_url": "https://api.statistiken.bundesbank.de/rest/data/BBSSY/D.REN.EUR.A610.000000WT0202.A?format=csv&lang=en&startPeriod=2026-11-03",
+      "retrieved_utc": "2026-12-18T09:04:59Z"
+    },
+    {
+      "name": "DE10Y",
+      "value": 3.14,
+      "unit": "percent",
+      "observation_time": "2026-12-17",
+      "source_url": "https://api.statistiken.bundesbank.de/rest/data/BBSSY/D.REN.EUR.A630.000000WT1010.A?format=csv&lang=en&startPeriod=2026-11-03",
+      "retrieved_utc": "2026-12-18T09:04:59Z"
+    },
+    {
+      "name": "COT_noncommercial_net",
+      "value": -75755,
+      "unit": "contracts",
+      "observation_time": "2026-12-14",
+      "source_url": "https://publicreporting.cftc.gov/resource/6dca-aqww.json?%24where=cftc_contract_market_code%3D%27099741%27&%24order=report_date_as_yyyy_mm_dd+DESC&%24limit=4",
+      "retrieved_utc": "2026-12-18T09:04:59Z"
+    }
+  ]
+}
