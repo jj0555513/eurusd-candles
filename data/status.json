@@ -1,14 +1,14 @@
 {
-  "generated_at_utc": "2026-12-18T00:31:47.260646+00:00",
+  "generated_at_utc": "2026-12-18T06:32:56.562129+00:00",
   "source": "Yahoo Finance chart EURUSD=X",
   "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/EURUSD=X?interval=15m&range=59d",
   "time_basis": "UTC; H4 aligned 00/04/08/12/16/20 UTC; D1 UTC (not broker session)",
-  "last_completed_m15_utc": "2026-12-18T00:15:00+00:00",
-  "age_minutes": 16.8,
+  "last_completed_m15_utc": "2026-12-18T06:15:00+00:00",
+  "age_minutes": 17.9,
   "counts": {
-    "M15": 5683,
-    "H1": 1427,
-    "H4": 365,
+    "M15": 5709,
+    "H1": 1433,
+    "H4": 366,
     "D1": 65
   },
   "warning": "Indicative Yahoo quotes; no bid/ask or execution guarantee. H1/H4/D1 aggregated from 15m. Holiday/weekend gaps and partial source coverage possible."
