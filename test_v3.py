@@ -132,6 +132,17 @@ class TestIndependentAndEconomy(unittest.TestCase):
         self.assertIsNone(e.derive("CPI_YOY",{"2026-11":120,"2025-10":100},"2026-11"))
         self.assertEqual(e.derive("NFP",{"2026-11":100,"2026-10":106},"2026-11"),-6000)
         with self.assertRaises(ValueError):e.parsed_release("access denied","BLS_CPI",N)
+    def test_reference_outage_probe_budget(self):
+        import v3_independent as d
+        calls=[]
+        def down(url):
+            calls.append(url)
+            raise OSError("fixture")
+        rows,meta=d.collect(N,{},down,lambda:N)
+        self.assertEqual(rows,{})
+        self.assertFalse(meta["source_responded"])
+        self.assertEqual(len(calls),4)
+        self.assertTrue(all("/08h_ticks.bi5" in x or "/09h_ticks.bi5" in x for x in calls))
     def test_reference_quote_not_candle(self):
         import v3_independent as d
         payload={"symbol":"EURUSD","timestamp":p.iso(N-30),"bid":1.1000,"ask":1.1002,"mid":1.1001,

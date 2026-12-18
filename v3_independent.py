@@ -71,14 +71,13 @@ def quote(now,fetcher=quote_json,clock=time.time):
                 "retrieved_utc":p.iso(max(now,int(clock())))}
 
 def collect(now,old,fetcher=read_hour,clock=time.time):
-    # Bound bandwidth. Probe 8 recent *completed* session hours; retry missing
-    # intervals as fresh hours roll, never invent gaps or read pre-V3 ticks.
+    # Freshness first: always probe the latest two completed open hours,
+    # even if already cached, then at most two older missing hours only
+    # after a successful response. Avoid bursts and repeated stale probes.
     last_hour=now//3600*3600-3600
-    hours=[t for t in range(max(p.START//3600*3600,last_hour-7*3600),last_hour+1,3600)
-           if p.market(t) and (t==last_hour or any(x not in old for x in range(max(t,p.START),t+3600,900)))]
-    # If market is closed, attempt most recent open session hour within 72h.
-    if not hours:
-        hours=[t for t in range(last_hour,last_hour-72*3600,-3600) if t>=p.START and p.market(t)][:1]
+    active=[t for t in range(last_hour,max(p.START//3600*3600,last_hour-72*3600)-1,-3600) if p.market(t)]
+    hours=list(reversed(active[:2]))
+    backfill=[t for t in active[2:8] if any(x not in old for x in range(max(t,p.START),t+3600,900))][:2]
     def get(t,original=False):
         url=hour_url(t)
         if not original:url=url.replace(BASE_URL,ALT_BASE)
@@ -88,21 +87,17 @@ def collect(now,old,fetcher=read_hour,clock=time.time):
         except Exception as e:
             return t,{},{"source_url":url,"state":"UNAVAILABLE","error":type(e).__name__+": "+str(e)[:150]}
     rows=dict(old); attempts=[]; received=set()
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        for hour,got,meta in pool.map(get,hours):
-            seen=max(now,int(clock()));attempts.append(meta)
-            received.update(got)
-            for t,v in got.items():
-                if t not in rows: rows[t]=(v,seen,"dukascopy:tick_midpoint")
-    failed_recent=[t for t in hours[-2:] if not any(x in received for x in range(t,t+3600,900))]
-    if failed_recent:
-        # Prefer the verified reachable www host; the other hostname is same
-        # upstream and gets only a short retry on recent missing hours.
+    def acquire(batch,original=False):
         with ThreadPoolExecutor(max_workers=2) as pool:
-            for _,got,meta in pool.map(lambda t:get(t,True),failed_recent):
+            for _,got,meta in pool.map(lambda t:get(t,original),batch):
                 seen=max(now,int(clock()));attempts.append(meta);received.update(got)
                 for t,v in got.items():
                     if t not in rows:rows[t]=(v,seen,"dukascopy:tick_midpoint")
+    acquire(hours)
+    # Both hosts share upstream, never count them as two providers.
+    failed=[t for t in hours if not any(x in received for x in range(t,t+3600,900))]
+    if failed:acquire(failed,True)
+    if received and backfill:acquire(backfill)
     latest=max(rows,default=None); newest_response=max(received,default=None)
     return rows,{"provider":"Dukascopy","documentation_url":DOC_URL,"attempts":attempts,
                  "count":len(rows),"new_rows":len(rows)-len(old),
@@ -125,6 +120,7 @@ def qualify(primary,reference,now):
 def reconcile(primary,meta,reference,refmeta,now):
     refmeta={**refmeta,"overlap":qualify(primary,reference,now)}
     refmeta["source_age_minutes"]=round((now-p.stamp(refmeta["source_latest_utc"]))/60,1) if refmeta["source_latest_utc"] else None
+    refmeta["cached_age_minutes"]=round((now-p.stamp(refmeta["latest_utc"]))/60,1) if refmeta.get("latest_utc") else None
     qualified=refmeta["overlap"]["qualified"]
     age=refmeta["source_age_minutes"]
     limit=90 if p.market(now) else 4320
