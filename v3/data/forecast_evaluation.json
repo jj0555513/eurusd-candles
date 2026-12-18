@@ -1,12 +1,12 @@
 {
   "version": "V3",
-  "evaluated_at_utc": "2026-12-18T09:07:23Z",
-  "records": 0,
+  "evaluated_at_utc": "2026-12-18T09:07:37Z",
+  "records": 1,
   "invalid_records": [],
   "summary": {
     "4": {
       "scored": 0,
-      "abstained": 0,
+      "abstained": 1,
       "pending": 0,
       "pending_gap": 0,
       "unscored_gap": 0,
@@ -16,7 +16,7 @@
     },
     "12": {
       "scored": 0,
-      "abstained": 0,
+      "abstained": 1,
       "pending": 0,
       "pending_gap": 0,
       "unscored_gap": 0,
@@ -26,7 +26,7 @@
     },
     "24": {
       "scored": 0,
-      "abstained": 0,
+      "abstained": 1,
       "pending": 0,
       "pending_gap": 0,
       "unscored_gap": 0,
@@ -37,5 +37,30 @@
   },
   "cost_pips_assumed": 2.0,
   "note": "Overlapping horizons are separate direction checks, not trading account returns.",
-  "recent_results": []
+  "recent_results": [
+    {
+      "issued_utc": "2026-12-18T09:07:31Z",
+      "published_utc": "2026-12-18T09:07:32Z",
+      "entry_utc": "2026-12-18T09:15:00Z",
+      "model": "central_v3",
+      "horizons": {
+        "4": {
+          "direction": "WAIT",
+          "target_utc": "2026-12-18T13:15:00Z",
+          "status": "abstained"
+        },
+        "12": {
+          "direction": "WAIT",
+          "target_utc": "2026-12-18T21:15:00Z",
+          "status": "abstained"
+        },
+        "24": {
+          "direction": "WAIT",
+          "target_utc": "2026-12-19T09:15:00Z",
+          "status": "abstained"
+        }
+      },
+      "record": "20261218T090731Z.json"
+    }
+  ]
 }

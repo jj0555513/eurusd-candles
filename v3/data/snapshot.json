@@ -3,13 +3,13 @@
   "quality": {
     "version": "V3",
     "start_utc": "2026-12-17T21:00:00Z",
-    "validated_at_utc": "2026-12-18T09:07:23Z",
+    "validated_at_utc": "2026-12-18T09:07:37Z",
     "status": "WARMUP",
     "freshness_status": "PASS",
     "market_open_approx": true,
     "freshness_limit_minutes": 90,
     "last_m15_utc": "2026-12-18T08:45:00Z",
-    "m15_age_minutes": 22.4,
+    "m15_age_minutes": 22.6,
     "counts": {
       "M15": 48,
       "H1": 12,
@@ -688,7 +688,7 @@
   "comparisons": {
     "GBPUSD": {
       "latest": "2026-12-18T08:45:00Z",
-      "age_minutes": 22.4,
+      "age_minutes": 22.6,
       "collection": {
         "attempts": [
           {
@@ -1187,18 +1187,18 @@
     },
     "DXY": {
       "latest": "2026-12-18T08:45:00Z",
-      "age_minutes": 22.4,
+      "age_minutes": 22.6,
       "collection": {
         "attempts": [
           {
             "host": "query1",
-            "count": 42,
+            "count": 40,
             "latest": "2026-12-18T08:45:00Z"
           }
         ],
         "source_responded": true,
         "source_latest": "2026-12-18T08:45:00Z",
-        "revisions_not_overwritten": 1,
+        "revisions_not_overwritten": 2,
         "new_rows": 0
       },
       "bars": [
