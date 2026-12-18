@@ -1,17 +1,13 @@
 {
   "version": "V3",
   "collector_revision": 3,
-  "retrieved_at_utc": "2026-12-18T15:44:32Z",
+  "retrieved_at_utc": "2026-12-18T23:48:12Z",
   "sources": {
     "US2Y": {
       "status": "OK",
       "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",
-      "observed_at_utc": "2026-12-18T15:44:31Z",
+      "observed_at_utc": "2026-12-18T23:48:11Z",
       "rows": [
-        {
-          "date": "2026-11-27",
-          "percent": 4.69
-        },
         {
           "date": "2026-11-30",
           "percent": 4.74
@@ -67,6 +63,10 @@
         {
           "date": "2026-12-17",
           "percent": 4.81
+        },
+        {
+          "date": "2026-12-18",
+          "percent": 4.81
         }
       ],
       "fallback_from": {
@@ -81,12 +81,8 @@
     "US10Y": {
       "status": "OK",
       "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",
-      "observed_at_utc": "2026-12-18T15:44:31Z",
+      "observed_at_utc": "2026-12-18T23:48:11Z",
       "rows": [
-        {
-          "date": "2026-11-27",
-          "percent": 4.94
-        },
         {
           "date": "2026-11-30",
           "percent": 4.93
@@ -142,6 +138,10 @@
         {
           "date": "2026-12-17",
           "percent": 4.99
+        },
+        {
+          "date": "2026-12-18",
+          "percent": 4.98
         }
       ],
       "fallback_from": {
@@ -156,7 +156,7 @@
     "DE2Y": {
       "status": "OK",
       "source": "https://api.statistiken.bundesbank.de/rest/data/BBSSY/D.REN.EUR.A610.000000WT0202.A?format=csv&lang=en&startPeriod=2026-11-03",
-      "observed_at_utc": "2026-12-18T15:43:55Z",
+      "observed_at_utc": "2026-12-18T23:47:36Z",
       "rows": [
         {
           "date": "2026-11-30",
@@ -223,7 +223,7 @@
     "DE10Y": {
       "status": "OK",
       "source": "https://api.statistiken.bundesbank.de/rest/data/BBSSY/D.REN.EUR.A630.000000WT1010.A?format=csv&lang=en&startPeriod=2026-11-03",
-      "observed_at_utc": "2026-12-18T15:43:55Z",
+      "observed_at_utc": "2026-12-18T23:47:36Z",
       "rows": [
         {
           "date": "2026-11-30",
@@ -290,8 +290,19 @@
     "COT": {
       "status": "OK",
       "source": "https://publicreporting.cftc.gov/resource/6dca-aqww.json?%24where=cftc_contract_market_code%3D%27099741%27&%24order=report_date_as_yyyy_mm_dd+DESC&%24limit=4",
-      "observed_at_utc": "2026-12-18T15:43:56Z",
+      "observed_at_utc": "2026-12-18T23:47:35Z",
       "rows": [
+        {
+          "positions_date": "2026-12-16",
+          "long": 219041,
+          "short": 299335,
+          "net": -80294,
+          "publication_time": null,
+          "scheduled_publication_utc": "2026-12-18T20:30:00Z",
+          "schedule_source": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+          "classification": "Legacy futures only / non-commercial",
+          "first_seen_utc": "2026-12-18T23:48:11Z"
+        },
         {
           "positions_date": "2026-12-14",
           "long": 229396,
@@ -319,17 +330,6 @@
           "long": 237157,
           "short": 332251,
           "net": -95094,
-          "publication_time": null,
-          "scheduled_publication_utc": null,
-          "schedule_source": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
-          "classification": "Legacy futures only / non-commercial",
-          "first_seen_utc": "2026-12-18T09:07:38Z"
-        },
-        {
-          "positions_date": "2026-11-24",
-          "long": 233159,
-          "short": 356063,
-          "net": -122904,
           "publication_time": null,
           "scheduled_publication_utc": null,
           "schedule_source": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
@@ -384,7 +384,7 @@
       ],
       "observation_month": "2026-11",
       "api_source": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
-      "retrieved_at_utc": "2026-12-18T15:44:32Z"
+      "retrieved_at_utc": "2026-12-18T23:48:12Z"
     },
     "BLS_EMPLOYMENT": {
       "status": "OK",
@@ -414,7 +414,7 @@
       ],
       "observation_month": "2026-11",
       "api_source": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
-      "retrieved_at_utc": "2026-12-18T15:44:32Z"
+      "retrieved_at_utc": "2026-12-18T23:48:12Z"
     }
   },
   "note": "Daily observations and weekly COT, not live yields. COT actual publication timestamp not inferred; scheduled date and first observation distinguish provenance. BLS release dates and observation months separately reported; series fallback may lack publication time. News and central bank releases verified separately by scheduled task."
