@@ -2,9 +2,21 @@
 import csv, datetime as dt, io, json, math, re, time, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 import v3_pipeline as p
+import v3_econ
 FRED="https://fred.stlouisfed.org/graph/fredgraph.csv?id="
 BBK="https://api.statistiken.bundesbank.de/rest/data/BBSSY/"
 CFTC="https://publicreporting.cftc.gov/resource/6dca-aqww.json?"
+COT_SCHEDULE="https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm"
+# Verified published December 2026 calendar (new semiweekly policy from Dec 16).
+# This is scheduled, not proof of actual publication. Future dates require
+# checking the current official release calendar, especially holidays.
+COT_DECEMBER_2026={"2026-12-14":"2026-12-16","2026-12-16":"2026-12-18",
+                   "2026-12-21":"2026-12-23","2026-12-28":"2026-12-30"}
+def cot_schedule(date):
+    day=COT_DECEMBER_2026.get(date)
+    if day is None:return None
+    d=dt.datetime.fromisoformat(day+"T15:30:00").replace(tzinfo=p.NY)
+    return p.iso(int(d.timestamp()))
 def download(url):
     req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0","Accept":"*/*"})
     with urllib.request.urlopen(req,timeout=18) as r: return r.read().decode("utf-8-sig")
@@ -43,7 +55,7 @@ def cot(url,now):
         if d>p.iso(now)[:10]: raise ValueError("future report date")
         l=int(row["noncomm_positions_long_all"]); s=int(row["noncomm_positions_short_all"])
         if min(l,s)<0: raise ValueError("negative COT count")
-        out.append({"positions_date":d,"long":l,"short":s,"net":l-s,"publication_time":None,"classification":"Legacy futures only / non-commercial"})
+        out.append({"positions_date":d,"long":l,"short":s,"net":l-s,"publication_time":None,"scheduled_publication_utc":cot_schedule(d),"schedule_source":COT_SCHEDULE,"classification":"Legacy futures only / non-commercial"})
     if not out: raise ValueError("empty COT response")
     return out
 def treasury_rows(text,field,now):
@@ -85,6 +97,23 @@ def run():
                 except Exception as e: out[n]["treasury_error"]=str(e)[:150]
         except Exception as e:
             for n in failed: out[n]["treasury_error"]=str(e)[:150]
-    p.js(p.DATA/"macro.json",{"version":"V3","collector_revision":2,"retrieved_at_utc":p.iso(int(time.time())),"sources":out,
-         "note":"Daily observations and weekly COT, not live yields. COT publication timestamp not inferred. News and central bank releases verified separately by scheduled task."})
+    # Preserve first verifiable ingestion for COT; never equate it to exact release time.
+    old={}
+    try:
+        old=json.loads((p.DATA/"macro.json").read_text())
+        if old.get("version")!="V3":old={}
+    except (OSError,ValueError):pass
+    oldcot=old.get("sources",{}).get("COT",{}); prior={}
+    for row in oldcot.get("rows",[]):
+        ts=row.get("first_seen_utc") or oldcot.get("observed_at_utc")
+        if ts:
+            try:
+                if p.START<=p.stamp(ts)<=now:prior[(row["positions_date"],row["long"],row["short"])]=ts
+            except (KeyError,ValueError,TypeError):pass
+    for row in out.get("COT",{}).get("rows",[]):
+        row["first_seen_utc"]=prior.get((row["positions_date"],row["long"],row["short"]),p.iso(int(time.time())))
+    out.update(v3_econ.run())
+    p.js(p.DATA/"macro.json",{"version":"V3","collector_revision":3,"retrieved_at_utc":p.iso(int(time.time())),"sources":out,
+         "note":"Daily observations and weekly COT, not live yields. COT actual publication timestamp not inferred; scheduled date and first observation distinguish provenance. BLS release dates and observation months separately reported; series fallback may lack publication time. News and central bank releases verified separately by scheduled task."})
 if __name__=="__main__": run()
+

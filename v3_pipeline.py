@@ -96,7 +96,7 @@ def aggregate(rows,period,now):
         if any(x not in g for x in expected): incomplete+=1; continue
         seq=[g[x] for x in expected]; v=[x[0] for x in seq]
         result[t]=([v[0][0],max(x[1] for x in v),min(x[2] for x in v),v[-1][3],sum(x[4] for x in v)],
-                   max(x[1] for x in seq),"yahoo:aggregate")
+                   max(x[1] for x in seq),"v3:aggregate:"+("+".join(sorted(set(x[2].split(":")[0] for x in seq)))))
     return result,incomplete,session_edges
 def audit(rows,meta,now):
     latest=max(rows) if rows else None; age=(now-latest)/60 if latest is not None else None
@@ -124,13 +124,13 @@ def audit(rows,meta,now):
        "missing_open_session_m15":len(gaps),"recent_missing_open_session_m15":len(recent),
        "recent_gap_timestamps":[iso(t) for t in recent],"excluded_incomplete_buckets":incomplete,
        "excluded_session_edges":session,"collection":meta,
-       "source":"Yahoo Finance indicative feed, two hostnames, one provider",
+       "source":"Yahoo Finance indicative; qualified Dukascopy midpoint gap fallback when available",
        "note":"Full UTC buckets only; NY 17:00 FX session approximation, holidays not inferred. No synthetic fills or pre-V3 history."}
     return q,frames
 def pack(rows,n=100):
     return [{"timestamp_utc":iso(t),**dict(zip(FIELDS[1:6],v)),"first_seen_utc":iso(seen),"provider":p}
             for t,(v,seen,p) in sorted(rows.items())[-n:]]
-def run(now=None,fetcher=fetch,clock=time.time):
+def run(now=None,fetcher=fetch,clock=time.time,reference_collector=None):
     now=int(time.time()) if now is None else now
     # No legacy paths referenced.
     def get(pair):
@@ -142,7 +142,20 @@ def run(now=None,fetcher=fetch,clock=time.time):
     with ThreadPoolExecutor(max_workers=3) as pool:
         result={n:(r,m) for n,r,m in pool.map(get,SYMBOLS.items())}
     audit_now=max(now,int(clock()))
-    rows,meta=result["EURUSD"]; q,frames=audit(rows,meta,audit_now)
+    rows,meta=result["EURUSD"]
+    if fetcher is fetch or reference_collector is not None:
+        import v3_independent as independent
+        refpath=DATA/"EURUSD_DUKASCOPY_M15.csv"
+        oldref=load(refpath,audit_now)
+        try:
+            collector=reference_collector or independent.collect
+            reference,refmeta=collector(audit_now,oldref,clock=clock)
+            save(refpath,reference)
+            audit_now=max(audit_now,int(clock()))
+            rows,meta=independent.reconcile(rows,meta,reference,refmeta,audit_now)
+        except Exception as exc:
+            meta["independent_reference"]={"status":"UNAVAILABLE","error":type(exc).__name__+": "+str(exc)[:150],"fallback_rows_added":0}
+    q,frames=audit(rows,meta,audit_now)
     for name,r in frames.items(): save(DATA/f"EURUSD_{name}.csv",r)
     snap={"version":"V3","quality":q,"frames":{n:pack(r) for n,r in frames.items()},"comparisons":{}}
     for n in ("GBPUSD","DXY"):
@@ -161,3 +174,4 @@ if __name__=="__main__":
         js(DATA/"quality.json",{"version":"V3","start_utc":iso(START),"validated_at_utc":iso(now),
             "status":"FAIL","freshness_status":"FAIL","errors":[type(exc).__name__+": "+str(exc)[:160]]})
         raise
+

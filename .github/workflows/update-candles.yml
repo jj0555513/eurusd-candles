@@ -11,6 +11,8 @@ on:
       - 'v3_pipeline.py'
       - 'v3_research.py'
       - 'v3_macro.py'
+      - 'v3_independent.py'
+      - 'v3_econ.py'
       - 'test_v3.py'
 permissions:
   contents: write
@@ -48,7 +50,7 @@ jobs:
           path=p.DATA/"macro.json"
           try:
               cached=json.loads(path.read_text())
-              elapsed=time.time()-p.stamp(cached["retrieved_at_utc"]) if cached.get("collector_revision")==2 else 3600
+              elapsed=time.time()-p.stamp(cached["retrieved_at_utc"]) if cached.get("collector_revision")==3 else 3600
           except Exception:
               elapsed=3600
           if elapsed>=3600: run()
@@ -68,3 +70,4 @@ jobs:
       - name: Report collection failure
         if: steps.collect.outcome == 'failure'
         run: exit 1
+

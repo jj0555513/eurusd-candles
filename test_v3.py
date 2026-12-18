@@ -83,4 +83,58 @@ class TestV3(unittest.TestCase):
     def test_treasury_xml(self):
         xml='<feed xmlns:m="urn:m" xmlns:d="urn:d"><entry><m:properties><d:NEW_DATE>2026-12-17T00:00:00</d:NEW_DATE><d:BC_2YEAR>4.8</d:BC_2YEAR><d:BC_10YEAR>5.0</d:BC_10YEAR></m:properties></entry></feed>'
         self.assertEqual(m.treasury_rows(xml,"BC_2YEAR",N),[{"date":"2026-12-17","percent":4.8}])
+
+class TestIndependentAndEconomy(unittest.TestCase):
+    def test_duka_tick_decode_and_incomplete(self):
+        import v3_independent as d, lzma, struct
+        hour=p.stamp("2026-12-18T09:00:00Z")
+        ticks=[(ms,110002,110000,1.0,1.0) for ms in range(1000,900000,30000)]
+        ticks += [(900000+ms,110004,110002,1.0,1.0) for ms in range(1000,450000,30000)]
+        raw=lzma.compress(b"".join(struct.pack(">IIIff",*t) for t in ticks))
+        rows=d.decode(raw,hour,N)
+        self.assertEqual(list(rows),[hour])
+        self.assertAlmostEqual(rows[hour][0],1.10001)
+        self.assertEqual(rows[hour][4],0)
+        self.assertEqual(d.decode(raw,hour,hour+800),{})
+        self.assertEqual(d.decode(raw,p.START//3600*3600-3600,N),{})
+    def test_duka_require_fresh_overlap_and_no_overwrite(self):
+        import v3_independent as d
+        primary={t:(V,N,"yahoo:query1") for t in range(N-10*900,N-900,900)}
+        ref={t: (V,N,"dukascopy:tick_midpoint") for t in range(N-10*900,N,900)}
+        meta={"source_responded":False,"source_latest":None,"new_rows":0}
+        rmeta={"source_responded":True,"source_latest_utc":p.iso(N-900)}
+        out,info=d.reconcile(primary,meta,ref,rmeta,N)
+        self.assertEqual(len(out),len(primary)+1)
+        self.assertTrue(info["source_responded"])
+        self.assertEqual(out[N-1800],primary[N-1800])
+        self.assertEqual(out[N-900][2],"dukascopy:tick_midpoint")
+        out,info=d.reconcile({},meta,ref,rmeta,N)
+        self.assertEqual(out,{})
+        self.assertEqual(info["independent_reference"]["status"],"UNQUALIFIED")
+        bad={t:([1.12,1.13,1.11,1.12,0],N,"dukascopy:tick_midpoint") for t in ref}
+        out,info=d.reconcile(primary,meta,bad,rmeta,N)
+        self.assertEqual(out,primary)
+    def test_bls_releases_and_missing(self):
+        import v3_econ as e
+        cpi="""<p>8:30 a.m. (ET) Thursday, December 10, 2026</p>
+         CONSUMER PRICE INDEX – NOVEMBER 2026
+         Consumer Price Index for All Urban Consumers (CPI-U) decreased 0.1 percent in November.
+         Over the last 12 months, the all items index increased 3.7 percent.
+         The index for all items less food and energy rose 0.2 percent in November.
+         The all items less food and energy index rose 2.9 percent over the year."""
+        emp="""8:30 a.m. (ET) Friday, December 4, 2026
+         THE EMPLOYMENT SITUATION - NOVEMBER 2026
+         Total nonfarm payroll employment was essentially unchanged in November (-6,000), and the unemployment rate changed little at 4.0 percent."""
+        period,issued,vals=e.parsed_release(cpi,"BLS_CPI",N)
+        self.assertEqual((period,issued),("2026-11","2026-12-10T13:30:00Z"))
+        self.assertEqual(vals,{"CPI_MOM":-.1,"CPI_YOY":3.7,"CORE_CPI_MOM":.2,"CORE_CPI_YOY":2.9})
+        self.assertEqual(e.parsed_release(emp,"BLS_EMPLOYMENT",N)[2],{"NFP":-6000,"UNEMPLOYMENT":4.0})
+        self.assertIsNone(e.derive("CPI_YOY",{"2026-11":120,"2025-10":100},"2026-11"))
+        self.assertEqual(e.derive("NFP",{"2026-11":100,"2026-10":106},"2026-11"),-6000)
+        with self.assertRaises(ValueError):e.parsed_release("access denied","BLS_CPI",N)
+    def test_cot_schedule_not_actual(self):
+        self.assertEqual(m.cot_schedule("2026-12-14"),"2026-12-16T20:30:00Z")
+        self.assertIsNone(m.cot_schedule("2027-01-04"))
+
 if __name__=="__main__":unittest.main()
+
