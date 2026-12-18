@@ -1,9 +1,17 @@
 name: Update EURUSD candles
 on:
   schedule:
-    - cron: '17 * * * 1-5'
-    - cron: '17 22,23 * * 0'
+    - cron: '7,27,47 * * * 1-5'
+    - cron: '7,27,47 21-23 * * 0'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/update-candles.yml'
+      - 'v3_pipeline.py'
+      - 'v3_research.py'
+      - 'v3_macro.py'
+      - 'test_v3.py'
 permissions:
   contents: write
 concurrency:
@@ -12,22 +20,50 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Fetch and validate candles
-        run: python fetch_candles.py
-      - name: Validate complete candles
-        run: python validate_candles.py
-      - name: Commit new candle data
+      - name: Regression tests (synthetic fixtures only)
+        run: python -m unittest -v test_v3
+      - name: V3 live collector
+        id: collect
+        continue-on-error: true
+        run: python v3_pipeline.py
+      - name: V3 research and forward scoring
+        if: steps.collect.outcome == 'success' || steps.collect.outcome == 'failure'
+        run: python v3_research.py
+      - name: V3 official macro snapshot (at most hourly)
+        if: always() && (steps.collect.outcome == 'success' || steps.collect.outcome == 'failure')
+        run: |
+          python - <<'PY'
+          import json,time
+          import v3_pipeline as p
+          from v3_macro import run
+          path=p.DATA/"macro.json"
+          try:
+              elapsed=time.time()-p.stamp(json.loads(path.read_text())["retrieved_at_utc"])
+          except Exception:
+              elapsed=3600
+          if elapsed>=3600: run()
+          else: print("Macro snapshot less than one hour old")
+          PY
+      - name: Publish V3 data and health even on collector failure
+        if: always() && (steps.collect.outcome == 'success' || steps.collect.outcome == 'failure')
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/
+          git add v3/
           if ! git diff --cached --quiet; then
-            git commit -m "Update EURUSD OHLC candles"
+            git commit -m "V3 collect and evaluate EURUSD"
+            git pull --rebase
             git push
           fi
+      - name: Report collection failure
+        if: steps.collect.outcome == 'failure'
+        run: exit 1
