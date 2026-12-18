@@ -1,13 +1,13 @@
 {
   "version": "V3",
   "start_utc": "2026-12-17T21:00:00Z",
-  "validated_at_utc": "2026-12-18T11:32:50Z",
+  "validated_at_utc": "2026-12-18T11:35:16Z",
   "status": "WARMUP",
   "freshness_status": "PASS",
   "market_open_approx": true,
   "freshness_limit_minutes": 90,
   "last_m15_utc": "2026-12-18T11:15:00Z",
-  "m15_age_minutes": 17.8,
+  "m15_age_minutes": 20.3,
   "counts": {
     "M15": 58,
     "H1": 14,
@@ -49,69 +49,64 @@
     "source_responded": true,
     "source_latest": "2026-12-18T11:15:00Z",
     "revisions_not_overwritten": 0,
-    "new_rows": 1,
+    "new_rows": 0,
     "independent_reference": {
       "provider": "Dukascopy",
       "documentation_url": "https://wiki.dukascopy.com/en/development/data-export",
       "attempts": [
         {
-          "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/18/03h_ticks.bi5",
+          "source_url": "https://www.dukascopy.com/datafeed/EURUSD/2026/11/18/03h_ticks.bi5",
           "state": "UNAVAILABLE",
-          "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+          "error": "TimeoutError: The read operation timed out"
         },
         {
-          "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/18/04h_ticks.bi5",
+          "source_url": "https://www.dukascopy.com/datafeed/EURUSD/2026/11/18/04h_ticks.bi5",
           "state": "UNAVAILABLE",
-          "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+          "error": "TimeoutError: The read operation timed out"
         },
         {
-          "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/18/05h_ticks.bi5",
+          "source_url": "https://www.dukascopy.com/datafeed/EURUSD/2026/11/18/05h_ticks.bi5",
           "state": "UNAVAILABLE",
-          "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+          "error": "TimeoutError: The read operation timed out"
         },
         {
-          "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/18/06h_ticks.bi5",
+          "source_url": "https://www.dukascopy.com/datafeed/EURUSD/2026/11/18/06h_ticks.bi5",
           "state": "UNAVAILABLE",
-          "error": "URLError: <urlopen error [Errno 104] Connection reset by peer>"
+          "error": "TimeoutError: The read operation timed out"
         },
         {
-          "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/18/07h_ticks.bi5",
+          "source_url": "https://www.dukascopy.com/datafeed/EURUSD/2026/11/18/07h_ticks.bi5",
           "state": "UNAVAILABLE",
-          "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+          "error": "TimeoutError: The read operation timed out"
+        },
+        {
+          "source_url": "https://www.dukascopy.com/datafeed/EURUSD/2026/11/18/08h_ticks.bi5",
+          "state": "UNAVAILABLE",
+          "error": "TimeoutError: The read operation timed out"
+        },
+        {
+          "source_url": "https://www.dukascopy.com/datafeed/EURUSD/2026/11/18/10h_ticks.bi5",
+          "state": "UNAVAILABLE",
+          "error": "TimeoutError: The read operation timed out"
         },
         {
           "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/18/08h_ticks.bi5",
           "state": "UNAVAILABLE",
-          "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
-        },
-        {
-          "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/18/09h_ticks.bi5",
-          "state": "UNAVAILABLE",
-          "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+          "error": "TimeoutError: The read operation timed out"
         },
         {
           "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/18/10h_ticks.bi5",
           "state": "UNAVAILABLE",
-          "error": "URLError: <urlopen error timed out>"
-        },
-        {
-          "source_url": "https://www.dukascopy.com/datafeed/EURUSD/2026/11/18/09h_ticks.bi5",
-          "count": 4,
-          "state": "OK"
-        },
-        {
-          "source_url": "https://www.dukascopy.com/datafeed/EURUSD/2026/11/18/10h_ticks.bi5",
-          "count": 4,
-          "state": "OK"
+          "error": "TimeoutError: The read operation timed out"
         }
       ],
       "count": 8,
-      "new_rows": 8,
+      "new_rows": 0,
       "latest_utc": "2026-12-18T10:45:00Z",
-      "source_latest_utc": "2026-12-18T10:45:00Z",
-      "source_responded": true,
+      "source_latest_utc": null,
+      "source_responded": false,
       "price_basis": "midpoint, tick-derived; volume not comparable",
-      "checked_at_utc": "2026-12-18T11:32:48Z",
+      "checked_at_utc": "2026-12-18T11:35:15Z",
       "overlap": {
         "overlap_count": 8,
         "median_close_difference_pips": 2.786,
@@ -123,18 +118,18 @@
           "single_max_pips": 15.0
         }
       },
-      "source_age_minutes": 47.8,
-      "status": "QUALIFIED_FRESH",
+      "source_age_minutes": null,
+      "status": "UNAVAILABLE",
       "fallback_rows_added": 0
     },
     "independent_quote": {
       "status": "FRESH",
       "source_url": "https://biquote.io/api/EURUSD?allowStale=false",
       "provider": "ScoreCM.com",
-      "observed_utc": "2026-12-18T11:32:46Z",
-      "retrieved_utc": "2026-12-18T11:32:50Z",
-      "age_seconds": 4,
-      "mid": 1.071425,
+      "observed_utc": "2026-12-18T11:35:02Z",
+      "retrieved_utc": "2026-12-18T11:35:16Z",
+      "age_seconds": 14,
+      "mid": 1.071375,
       "note": "Single provider indicative quote, not candle, not execution price"
     }
   },
