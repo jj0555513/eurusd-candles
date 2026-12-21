@@ -1,12 +1,12 @@
 {
   "version": "V3",
   "collector_revision": 3,
-  "retrieved_at_utc": "2026-12-18T23:48:12Z",
+  "retrieved_at_utc": "2026-12-21T00:23:12Z",
   "sources": {
     "US2Y": {
       "status": "OK",
       "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",
-      "observed_at_utc": "2026-12-18T23:48:11Z",
+      "observed_at_utc": "2026-12-21T00:23:11Z",
       "rows": [
         {
           "date": "2026-11-30",
@@ -71,7 +71,7 @@
       ],
       "fallback_from": {
         "status": "UNAVAILABLE",
-        "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2&cosd=2026-11-03",
+        "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2&cosd=2026-11-06",
         "errors": [
           "TimeoutError: The read operation timed out",
           "TimeoutError: The read operation timed out"
@@ -81,7 +81,7 @@
     "US10Y": {
       "status": "OK",
       "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",
-      "observed_at_utc": "2026-12-18T23:48:11Z",
+      "observed_at_utc": "2026-12-21T00:23:11Z",
       "rows": [
         {
           "date": "2026-11-30",
@@ -146,7 +146,7 @@
       ],
       "fallback_from": {
         "status": "UNAVAILABLE",
-        "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2026-11-03",
+        "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2026-11-06",
         "errors": [
           "TimeoutError: The read operation timed out",
           "TimeoutError: The read operation timed out"
@@ -155,8 +155,8 @@
     },
     "DE2Y": {
       "status": "OK",
-      "source": "https://api.statistiken.bundesbank.de/rest/data/BBSSY/D.REN.EUR.A610.000000WT0202.A?format=csv&lang=en&startPeriod=2026-11-03",
-      "observed_at_utc": "2026-12-18T23:47:36Z",
+      "source": "https://api.statistiken.bundesbank.de/rest/data/BBSSY/D.REN.EUR.A610.000000WT0202.A?format=csv&lang=en&startPeriod=2026-11-06",
+      "observed_at_utc": "2026-12-21T00:22:36Z",
       "rows": [
         {
           "date": "2026-11-30",
@@ -222,8 +222,8 @@
     },
     "DE10Y": {
       "status": "OK",
-      "source": "https://api.statistiken.bundesbank.de/rest/data/BBSSY/D.REN.EUR.A630.000000WT1010.A?format=csv&lang=en&startPeriod=2026-11-03",
-      "observed_at_utc": "2026-12-18T23:47:36Z",
+      "source": "https://api.statistiken.bundesbank.de/rest/data/BBSSY/D.REN.EUR.A630.000000WT1010.A?format=csv&lang=en&startPeriod=2026-11-06",
+      "observed_at_utc": "2026-12-21T00:22:36Z",
       "rows": [
         {
           "date": "2026-11-30",
@@ -290,7 +290,7 @@
     "COT": {
       "status": "OK",
       "source": "https://publicreporting.cftc.gov/resource/6dca-aqww.json?%24where=cftc_contract_market_code%3D%27099741%27&%24order=report_date_as_yyyy_mm_dd+DESC&%24limit=4",
-      "observed_at_utc": "2026-12-18T23:47:35Z",
+      "observed_at_utc": "2026-12-21T00:22:35Z",
       "rows": [
         {
           "positions_date": "2026-12-16",
@@ -384,7 +384,7 @@
       ],
       "observation_month": "2026-11",
       "api_source": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
-      "retrieved_at_utc": "2026-12-18T23:48:12Z"
+      "retrieved_at_utc": "2026-12-21T00:23:12Z"
     },
     "BLS_EMPLOYMENT": {
       "status": "OK",
@@ -414,7 +414,7 @@
       ],
       "observation_month": "2026-11",
       "api_source": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
-      "retrieved_at_utc": "2026-12-18T23:48:12Z"
+      "retrieved_at_utc": "2026-12-21T00:23:12Z"
     }
   },
   "note": "Daily observations and weekly COT, not live yields. COT actual publication timestamp not inferred; scheduled date and first observation distinguish provenance. BLS release dates and observation months separately reported; series fallback may lack publication time. News and central bank releases verified separately by scheduled task."
