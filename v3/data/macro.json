@@ -1,17 +1,13 @@
 {
   "version": "V3",
   "collector_revision": 3,
-  "retrieved_at_utc": "2026-12-22T17:31:06Z",
+  "retrieved_at_utc": "2026-12-22T22:30:31Z",
   "sources": {
     "US2Y": {
       "status": "OK",
       "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",
-      "observed_at_utc": "2026-12-22T17:31:06Z",
+      "observed_at_utc": "2026-12-22T22:30:30Z",
       "rows": [
-        {
-          "date": "2026-12-01",
-          "percent": 4.84
-        },
         {
           "date": "2026-12-02",
           "percent": 4.86
@@ -67,6 +63,10 @@
         {
           "date": "2026-12-21",
           "percent": 4.86
+        },
+        {
+          "date": "2026-12-22",
+          "percent": 4.85
         }
       ],
       "fallback_from": {
@@ -81,12 +81,8 @@
     "US10Y": {
       "status": "OK",
       "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",
-      "observed_at_utc": "2026-12-22T17:31:06Z",
+      "observed_at_utc": "2026-12-22T22:30:30Z",
       "rows": [
-        {
-          "date": "2026-12-01",
-          "percent": 5.06
-        },
         {
           "date": "2026-12-02",
           "percent": 5.07
@@ -142,6 +138,10 @@
         {
           "date": "2026-12-21",
           "percent": 5.02
+        },
+        {
+          "date": "2026-12-22",
+          "percent": 5.02
         }
       ],
       "fallback_from": {
@@ -156,7 +156,7 @@
     "DE2Y": {
       "status": "OK",
       "source": "https://api.statistiken.bundesbank.de/rest/data/BBSSY/D.REN.EUR.A610.000000WT0202.A?format=csv&lang=en&startPeriod=2026-11-07",
-      "observed_at_utc": "2026-12-22T17:30:31Z",
+      "observed_at_utc": "2026-12-22T22:29:55Z",
       "rows": [
         {
           "date": "2026-12-02",
@@ -223,7 +223,7 @@
     "DE10Y": {
       "status": "OK",
       "source": "https://api.statistiken.bundesbank.de/rest/data/BBSSY/D.REN.EUR.A630.000000WT1010.A?format=csv&lang=en&startPeriod=2026-11-07",
-      "observed_at_utc": "2026-12-22T17:30:31Z",
+      "observed_at_utc": "2026-12-22T22:29:55Z",
       "rows": [
         {
           "date": "2026-12-02",
@@ -290,7 +290,7 @@
     "COT": {
       "status": "OK",
       "source": "https://publicreporting.cftc.gov/resource/6dca-aqww.json?%24where=cftc_contract_market_code%3D%27099741%27&%24order=report_date_as_yyyy_mm_dd+DESC&%24limit=4",
-      "observed_at_utc": "2026-12-22T17:30:30Z",
+      "observed_at_utc": "2026-12-22T22:29:55Z",
       "rows": [
         {
           "positions_date": "2026-12-16",
@@ -384,7 +384,7 @@
       ],
       "observation_month": "2026-11",
       "api_source": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
-      "retrieved_at_utc": "2026-12-22T17:31:06Z"
+      "retrieved_at_utc": "2026-12-22T22:30:31Z"
     },
     "BLS_EMPLOYMENT": {
       "status": "OK",
@@ -414,7 +414,7 @@
       ],
       "observation_month": "2026-11",
       "api_source": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
-      "retrieved_at_utc": "2026-12-22T17:31:06Z"
+      "retrieved_at_utc": "2026-12-22T22:30:31Z"
     }
   },
   "note": "Daily observations and weekly COT, not live yields. COT actual publication timestamp not inferred; scheduled date and first observation distinguish provenance. BLS release dates and observation months separately reported; series fallback may lack publication time. News and central bank releases verified separately by scheduled task."
