@@ -1,17 +1,17 @@
 {
   "version": "V3",
   "start_utc": "2026-12-17T21:00:00Z",
-  "validated_at_utc": "2026-12-22T10:01:57Z",
+  "validated_at_utc": "2026-12-22T17:30:29Z",
   "status": "WARMUP",
   "freshness_status": "PASS",
   "market_open_approx": true,
   "freshness_limit_minutes": 90,
-  "last_m15_utc": "2026-12-22T09:45:00Z",
-  "m15_age_minutes": 16.9,
+  "last_m15_utc": "2026-12-22T17:15:00Z",
+  "m15_age_minutes": 15.5,
   "counts": {
-    "M15": 238,
-    "H1": 59,
-    "H4": 13,
+    "M15": 268,
+    "H1": 66,
+    "H4": 15,
     "D1": 1
   },
   "minimum_bars": {
@@ -41,50 +41,50 @@
     "attempts": [
       {
         "host": "query1",
-        "count": 238,
-        "latest": "2026-12-22T09:45:00Z"
+        "count": 268,
+        "latest": "2026-12-22T17:15:00Z"
       }
     ],
     "source_responded": true,
-    "source_latest": "2026-12-22T09:45:00Z",
+    "source_latest": "2026-12-22T17:15:00Z",
     "revisions_not_overwritten": 0,
-    "new_rows": 29,
+    "new_rows": 30,
     "independent_reference": {
       "provider": "Dukascopy",
       "documentation_url": "https://wiki.dukascopy.com/en/development/data-export",
       "attempts": [
         {
-          "source_url": "https://www.dukascopy.com/datafeed/EURUSD/2026/11/22/08h_ticks.bi5",
+          "source_url": "https://www.dukascopy.com/datafeed/EURUSD/2026/11/22/15h_ticks.bi5",
           "count": 4,
           "state": "OK"
         },
         {
-          "source_url": "https://www.dukascopy.com/datafeed/EURUSD/2026/11/22/09h_ticks.bi5",
+          "source_url": "https://www.dukascopy.com/datafeed/EURUSD/2026/11/22/16h_ticks.bi5",
           "count": 4,
           "state": "OK"
         },
         {
-          "source_url": "https://www.dukascopy.com/datafeed/EURUSD/2026/11/22/07h_ticks.bi5",
+          "source_url": "https://www.dukascopy.com/datafeed/EURUSD/2026/11/22/14h_ticks.bi5",
           "count": 4,
           "state": "OK"
         },
         {
-          "source_url": "https://www.dukascopy.com/datafeed/EURUSD/2026/11/22/06h_ticks.bi5",
+          "source_url": "https://www.dukascopy.com/datafeed/EURUSD/2026/11/22/13h_ticks.bi5",
           "count": 4,
           "state": "OK"
         }
       ],
-      "count": 44,
+      "count": 60,
       "new_rows": 16,
-      "latest_utc": "2026-12-22T09:45:00Z",
-      "source_latest_utc": "2026-12-22T09:45:00Z",
+      "latest_utc": "2026-12-22T16:45:00Z",
+      "source_latest_utc": "2026-12-22T16:45:00Z",
       "source_responded": true,
       "price_basis": "midpoint, tick-derived; volume not comparable",
-      "checked_at_utc": "2026-12-22T10:01:56Z",
+      "checked_at_utc": "2026-12-22T17:30:27Z",
       "overlap": {
-        "overlap_count": 32,
-        "median_close_difference_pips": 2.974,
-        "max_close_difference_pips": 4.761,
+        "overlap_count": 45,
+        "median_close_difference_pips": 3.004,
+        "max_close_difference_pips": 6.805,
         "qualified": true,
         "thresholds": {
           "min_overlap": 8,
@@ -92,8 +92,8 @@
           "single_max_pips": 15.0
         }
       },
-      "source_age_minutes": 16.9,
-      "cached_age_minutes": 16.9,
+      "source_age_minutes": 45.5,
+      "cached_age_minutes": 45.5,
       "status": "QUALIFIED_FRESH",
       "fallback_rows_added": 0
     },
@@ -101,10 +101,10 @@
       "status": "FRESH",
       "source_url": "https://biquote.io/api/EURUSD?allowStale=false",
       "provider": "ScoreCM.com",
-      "observed_utc": "2026-12-22T10:01:54Z",
-      "retrieved_utc": "2026-12-22T10:01:57Z",
-      "age_seconds": 3,
-      "mid": 1.071425,
+      "observed_utc": "2026-12-22T17:30:29Z",
+      "retrieved_utc": "2026-12-22T17:30:29Z",
+      "age_seconds": 0,
+      "mid": 1.069895,
       "note": "Single provider indicative quote, not candle, not execution price"
     }
   },
