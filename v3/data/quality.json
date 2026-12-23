@@ -1,17 +1,17 @@
 {
   "version": "V3",
   "start_utc": "2026-12-17T21:00:00Z",
-  "validated_at_utc": "2026-12-23T09:49:58Z",
+  "validated_at_utc": "2026-12-23T17:11:42Z",
   "status": "PASS",
   "freshness_status": "PASS",
   "market_open_approx": true,
   "freshness_limit_minutes": 90,
-  "last_m15_utc": "2026-12-23T09:30:00Z",
-  "m15_age_minutes": 20.0,
+  "last_m15_utc": "2026-12-23T16:45:00Z",
+  "m15_age_minutes": 26.7,
   "counts": {
-    "M15": 333,
-    "H1": 82,
-    "H4": 19,
+    "M15": 362,
+    "H1": 90,
+    "H4": 21,
     "D1": 2
   },
   "minimum_bars": {
@@ -39,35 +39,35 @@
     "attempts": [
       {
         "host": "query1",
-        "count": 333,
-        "latest": "2026-12-23T09:30:00Z"
+        "count": 362,
+        "latest": "2026-12-23T16:45:00Z"
       }
     ],
     "source_responded": true,
-    "source_latest": "2026-12-23T09:30:00Z",
+    "source_latest": "2026-12-23T16:45:00Z",
     "revisions_not_overwritten": 0,
-    "new_rows": 35,
+    "new_rows": 29,
     "independent_reference": {
       "provider": "Dukascopy",
       "documentation_url": "https://wiki.dukascopy.com/en/development/data-export",
       "attempts": [
         {
-          "source_url": "https://www.dukascopy.com/datafeed/EURUSD/2026/11/23/07h_ticks.bi5",
-          "state": "UNAVAILABLE",
-          "error": "TimeoutError: The read operation timed out"
-        },
-        {
-          "source_url": "https://www.dukascopy.com/datafeed/EURUSD/2026/11/23/08h_ticks.bi5",
-          "state": "UNAVAILABLE",
-          "error": "TimeoutError: The read operation timed out"
-        },
-        {
-          "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/23/07h_ticks.bi5",
+          "source_url": "https://www.dukascopy.com/datafeed/EURUSD/2026/11/23/15h_ticks.bi5",
           "state": "UNAVAILABLE",
           "error": "HTTPError: HTTP Error 503: Service Unavailable"
         },
         {
-          "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/23/08h_ticks.bi5",
+          "source_url": "https://www.dukascopy.com/datafeed/EURUSD/2026/11/23/16h_ticks.bi5",
+          "state": "UNAVAILABLE",
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        },
+        {
+          "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/23/15h_ticks.bi5",
+          "state": "UNAVAILABLE",
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        },
+        {
+          "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/23/16h_ticks.bi5",
           "state": "UNAVAILABLE",
           "error": "HTTPError: HTTP Error 503: Service Unavailable"
         }
@@ -78,12 +78,12 @@
       "source_latest_utc": null,
       "source_responded": false,
       "price_basis": "midpoint, tick-derived; volume not comparable",
-      "checked_at_utc": "2026-12-23T09:49:57Z",
+      "checked_at_utc": "2026-12-23T17:11:40Z",
       "overlap": {
-        "overlap_count": 16,
-        "median_close_difference_pips": 2.763,
-        "max_close_difference_pips": 6.804,
-        "qualified": true,
+        "overlap_count": 0,
+        "median_close_difference_pips": null,
+        "max_close_difference_pips": null,
+        "qualified": false,
         "thresholds": {
           "min_overlap": 8,
           "median_max_pips": 5.0,
@@ -91,7 +91,7 @@
         }
       },
       "source_age_minutes": null,
-      "cached_age_minutes": 1025.0,
+      "cached_age_minutes": 1466.7,
       "status": "UNAVAILABLE",
       "fallback_rows_added": 0
     },
@@ -99,10 +99,10 @@
       "status": "FRESH",
       "source_url": "https://biquote.io/api/EURUSD?allowStale=false",
       "provider": "ScoreCM.com",
-      "observed_utc": "2026-12-23T09:49:53Z",
-      "retrieved_utc": "2026-12-23T09:49:58Z",
-      "age_seconds": 5,
-      "mid": 1.068715,
+      "observed_utc": "2026-12-23T17:11:42Z",
+      "retrieved_utc": "2026-12-23T17:11:42Z",
+      "age_seconds": 0,
+      "mid": 1.067275,
       "note": "Single provider indicative quote, not candle, not execution price"
     }
   },
