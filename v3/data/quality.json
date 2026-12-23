@@ -1,18 +1,18 @@
 {
   "version": "V3",
   "start_utc": "2026-12-17T21:00:00Z",
-  "validated_at_utc": "2026-12-23T02:57:55Z",
-  "status": "FAIL",
-  "freshness_status": "FAIL",
+  "validated_at_utc": "2026-12-23T09:49:58Z",
+  "status": "PASS",
+  "freshness_status": "PASS",
   "market_open_approx": true,
   "freshness_limit_minutes": 90,
-  "last_m15_utc": "2026-12-23T02:30:00Z",
-  "m15_age_minutes": 27.9,
+  "last_m15_utc": "2026-12-23T09:30:00Z",
+  "m15_age_minutes": 20.0,
   "counts": {
-    "M15": 298,
-    "H1": 73,
-    "H4": 16,
-    "D1": 1
+    "M15": 333,
+    "H1": 82,
+    "H4": 19,
+    "D1": 2
   },
   "minimum_bars": {
     "M15": 16,
@@ -20,27 +20,15 @@
     "H4": 4,
     "D1": 2
   },
-  "warmup_frames": [
-    "D1"
-  ],
-  "errors": [
-    "RECENT_SESSION_GAPS"
-  ],
-  "missing_open_session_m15": 15,
-  "recent_missing_open_session_m15": 7,
-  "recent_gap_timestamps": [
-    "2026-12-22T22:15:00Z",
-    "2026-12-22T22:30:00Z",
-    "2026-12-22T22:45:00Z",
-    "2026-12-22T23:00:00Z",
-    "2026-12-22T23:15:00Z",
-    "2026-12-22T23:30:00Z",
-    "2026-12-22T23:45:00Z"
-  ],
+  "warmup_frames": [],
+  "errors": [],
+  "missing_open_session_m15": 8,
+  "recent_missing_open_session_m15": 0,
+  "recent_gap_timestamps": [],
   "excluded_incomplete_buckets": {
-    "H1": 1,
-    "H4": 1,
-    "D1": 1
+    "H1": 0,
+    "H4": 0,
+    "D1": 0
   },
   "excluded_session_edges": {
     "H1": 1,
@@ -51,40 +39,35 @@
     "attempts": [
       {
         "host": "query1",
-        "count": 295,
-        "latest": "2026-12-23T02:30:00Z"
-      },
-      {
-        "host": "query2",
-        "count": 295,
-        "latest": "2026-12-23T02:30:00Z"
+        "count": 333,
+        "latest": "2026-12-23T09:30:00Z"
       }
     ],
     "source_responded": true,
-    "source_latest": "2026-12-23T02:30:00Z",
+    "source_latest": "2026-12-23T09:30:00Z",
     "revisions_not_overwritten": 0,
-    "new_rows": 11,
+    "new_rows": 35,
     "independent_reference": {
       "provider": "Dukascopy",
       "documentation_url": "https://wiki.dukascopy.com/en/development/data-export",
       "attempts": [
         {
-          "source_url": "https://www.dukascopy.com/datafeed/EURUSD/2026/11/23/00h_ticks.bi5",
+          "source_url": "https://www.dukascopy.com/datafeed/EURUSD/2026/11/23/07h_ticks.bi5",
           "state": "UNAVAILABLE",
           "error": "TimeoutError: The read operation timed out"
         },
         {
-          "source_url": "https://www.dukascopy.com/datafeed/EURUSD/2026/11/23/01h_ticks.bi5",
+          "source_url": "https://www.dukascopy.com/datafeed/EURUSD/2026/11/23/08h_ticks.bi5",
+          "state": "UNAVAILABLE",
+          "error": "TimeoutError: The read operation timed out"
+        },
+        {
+          "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/23/07h_ticks.bi5",
           "state": "UNAVAILABLE",
           "error": "HTTPError: HTTP Error 503: Service Unavailable"
         },
         {
-          "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/23/00h_ticks.bi5",
-          "state": "UNAVAILABLE",
-          "error": "HTTPError: HTTP Error 503: Service Unavailable"
-        },
-        {
-          "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/23/01h_ticks.bi5",
+          "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/23/08h_ticks.bi5",
           "state": "UNAVAILABLE",
           "error": "HTTPError: HTTP Error 503: Service Unavailable"
         }
@@ -95,10 +78,10 @@
       "source_latest_utc": null,
       "source_responded": false,
       "price_basis": "midpoint, tick-derived; volume not comparable",
-      "checked_at_utc": "2026-12-23T02:57:54Z",
+      "checked_at_utc": "2026-12-23T09:49:57Z",
       "overlap": {
-        "overlap_count": 32,
-        "median_close_difference_pips": 2.905,
+        "overlap_count": 16,
+        "median_close_difference_pips": 2.763,
         "max_close_difference_pips": 6.804,
         "qualified": true,
         "thresholds": {
@@ -108,7 +91,7 @@
         }
       },
       "source_age_minutes": null,
-      "cached_age_minutes": 612.9,
+      "cached_age_minutes": 1025.0,
       "status": "UNAVAILABLE",
       "fallback_rows_added": 0
     },
@@ -116,10 +99,10 @@
       "status": "FRESH",
       "source_url": "https://biquote.io/api/EURUSD?allowStale=false",
       "provider": "ScoreCM.com",
-      "observed_utc": "2026-12-23T02:57:54Z",
-      "retrieved_utc": "2026-12-23T02:57:55Z",
-      "age_seconds": 1,
-      "mid": 1.069115,
+      "observed_utc": "2026-12-23T09:49:53Z",
+      "retrieved_utc": "2026-12-23T09:49:58Z",
+      "age_seconds": 5,
+      "mid": 1.068715,
       "note": "Single provider indicative quote, not candle, not execution price"
     }
   },
