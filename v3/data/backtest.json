@@ -3,26 +3,26 @@
   "history_start_utc": "2026-12-17T21:00:00Z",
   "model_id": "h1_momentum_fixed_v1",
   "rule": "4 contiguous H1 closes, momentum sign, enter one hour after signal close, hold four hours, nonoverlapping positions",
-  "split_utc": "2026-12-23T01:00:00Z",
+  "split_utc": "2026-12-23T06:00:00Z",
   "cost_pips_assumed": 2.0,
   "status": "INSUFFICIENT_SAMPLE",
   "approved": false,
   "results": {
     "development": {
-      "trades": 8,
-      "net_pips": 19.57,
-      "win_rate": 0.5,
-      "profit_factor": 1.59,
+      "trades": 9,
+      "net_pips": 27.87,
+      "win_rate": 0.5556,
+      "profit_factor": 1.84,
       "max_drawdown_pips": 28.89,
       "excluded_late_feature_availability": 30
     },
     "heldout": {
       "trades": 3,
-      "net_pips": -9.41,
+      "net_pips": -11.74,
       "win_rate": 0.3333,
-      "profit_factor": 0.529,
-      "max_drawdown_pips": 19.97,
-      "excluded_late_feature_availability": 13
+      "profit_factor": 0.473,
+      "max_drawdown_pips": 21.44,
+      "excluded_late_feature_availability": 15
     }
   },
   "note": "Chronological 70/30 snapshot, no parameter tuning. Not independent prospective validation. Split moves as data grows; research only."
