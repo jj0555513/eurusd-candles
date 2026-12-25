@@ -3,13 +3,13 @@
   "quality": {
     "version": "V3",
     "start_utc": "2026-12-17T21:00:00Z",
-    "validated_at_utc": "2026-12-25T16:44:20Z",
+    "validated_at_utc": "2026-12-25T21:40:08Z",
     "status": "FAIL",
     "freshness_status": "FAIL",
     "market_open_approx": true,
     "freshness_limit_minutes": 90,
     "last_m15_utc": "2026-12-25T07:45:00Z",
-    "m15_age_minutes": 539.3,
+    "m15_age_minutes": 835.1,
     "counts": {
       "M15": 508,
       "H1": 125,
@@ -74,24 +74,24 @@
         "documentation_url": "https://wiki.dukascopy.com/en/development/data-export",
         "attempts": [
           {
-            "source_url": "https://www.dukascopy.com/datafeed/EURUSD/2026/11/25/14h_ticks.bi5",
-            "count": 0,
-            "state": "NO_COMPLETE_BARS"
-          },
-          {
-            "source_url": "https://www.dukascopy.com/datafeed/EURUSD/2026/11/25/15h_ticks.bi5",
-            "count": 0,
-            "state": "NO_COMPLETE_BARS"
-          },
-          {
-            "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/25/14h_ticks.bi5",
+            "source_url": "https://www.dukascopy.com/datafeed/EURUSD/2026/11/25/19h_ticks.bi5",
             "state": "UNAVAILABLE",
-            "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+            "error": "TimeoutError: The read operation timed out"
           },
           {
-            "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/25/15h_ticks.bi5",
+            "source_url": "https://www.dukascopy.com/datafeed/EURUSD/2026/11/25/20h_ticks.bi5",
             "state": "UNAVAILABLE",
-            "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+            "error": "HTTPError: HTTP Error 503: Service Unavailable"
+          },
+          {
+            "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/25/19h_ticks.bi5",
+            "state": "UNAVAILABLE",
+            "error": "HTTPError: HTTP Error 503: Service Unavailable"
+          },
+          {
+            "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/25/20h_ticks.bi5",
+            "state": "UNAVAILABLE",
+            "error": "HTTPError: HTTP Error 503: Service Unavailable"
           }
         ],
         "count": 94,
@@ -100,12 +100,12 @@
         "source_latest_utc": null,
         "source_responded": false,
         "price_basis": "midpoint, tick-derived; volume not comparable",
-        "checked_at_utc": "2026-12-25T16:44:19Z",
+        "checked_at_utc": "2026-12-25T21:40:08Z",
         "overlap": {
-          "overlap_count": 12,
-          "median_close_difference_pips": 3.264,
+          "overlap_count": 4,
+          "median_close_difference_pips": 3.223,
           "max_close_difference_pips": 4.792,
-          "qualified": true,
+          "qualified": false,
           "thresholds": {
             "min_overlap": 8,
             "median_max_pips": 5.0,
@@ -113,7 +113,7 @@
           }
         },
         "source_age_minutes": null,
-        "cached_age_minutes": 914.3,
+        "cached_age_minutes": 1210.1,
         "status": "UNAVAILABLE",
         "fallback_rows_added": 0
       },
@@ -121,7 +121,7 @@
         "status": "UNAVAILABLE",
         "source_url": "https://biquote.io/api/EURUSD?allowStale=false",
         "error": "HTTPError: HTTP Error 404: Not Found",
-        "retrieved_utc": "2026-12-25T16:44:20Z"
+        "retrieved_utc": "2026-12-25T21:40:08Z"
       }
     },
     "source": "Yahoo Finance indicative; qualified Dukascopy midpoint gap fallback when available",
@@ -2460,7 +2460,7 @@
   "comparisons": {
     "GBPUSD": {
       "latest": "2026-12-25T09:45:00Z",
-      "age_minutes": 419.3,
+      "age_minutes": 715.1,
       "collection": {
         "attempts": [
           {
@@ -2477,7 +2477,7 @@
         "source_responded": true,
         "source_latest": "2026-12-25T09:45:00Z",
         "revisions_not_overwritten": 2,
-        "new_rows": 3
+        "new_rows": 0
       },
       "bars": [
         {
@@ -3452,30 +3452,30 @@
         },
         {
           "timestamp_utc": "2026-12-25T09:15:00Z",
-          "open": 1.2791650295257568,
-          "high": 1.2791650295257568,
-          "low": 1.2791650295257568,
-          "close": 1.2791650295257568,
+          "open": 1.27916503,
+          "high": 1.27916503,
+          "low": 1.27916503,
+          "close": 1.27916503,
           "volume": 0.0,
           "first_seen_utc": "2026-12-25T16:43:58Z",
           "provider": "yahoo:query1"
         },
         {
           "timestamp_utc": "2026-12-25T09:30:00Z",
-          "open": 1.2791650295257568,
-          "high": 1.2791650295257568,
-          "low": 1.2791650295257568,
-          "close": 1.2791650295257568,
+          "open": 1.27916503,
+          "high": 1.27916503,
+          "low": 1.27916503,
+          "close": 1.27916503,
           "volume": 0.0,
           "first_seen_utc": "2026-12-25T16:43:58Z",
           "provider": "yahoo:query1"
         },
         {
           "timestamp_utc": "2026-12-25T09:45:00Z",
-          "open": 1.2791650295257568,
-          "high": 1.2791650295257568,
-          "low": 1.2791650295257568,
-          "close": 1.2791650295257568,
+          "open": 1.27916503,
+          "high": 1.27916503,
+          "low": 1.27916503,
+          "close": 1.27916503,
           "volume": 0.0,
           "first_seen_utc": "2026-12-25T16:43:58Z",
           "provider": "yahoo:query1"
@@ -3484,7 +3484,7 @@
     },
     "DXY": {
       "latest": "2026-12-24T18:00:00Z",
-      "age_minutes": 1364.3,
+      "age_minutes": 1660.1,
       "collection": {
         "attempts": [
           {
