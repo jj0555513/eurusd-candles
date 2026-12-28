@@ -1,15 +1,15 @@
 {
   "version": "V3",
   "start_utc": "2026-12-17T21:00:00Z",
-  "validated_at_utc": "2026-12-26T01:49:49Z",
+  "validated_at_utc": "2026-12-28T00:58:27Z",
   "status": "FAIL",
   "freshness_status": "FAIL",
-  "market_open_approx": false,
-  "freshness_limit_minutes": 4320,
-  "last_m15_utc": "2026-12-25T22:15:00Z",
-  "m15_age_minutes": 214.8,
+  "market_open_approx": true,
+  "freshness_limit_minutes": 90,
+  "last_m15_utc": "2026-12-28T00:30:00Z",
+  "m15_age_minutes": 28.4,
   "counts": {
-    "M15": 510,
+    "M15": 513,
     "H1": 125,
     "H4": 29,
     "D1": 3
@@ -24,71 +24,17 @@
   "errors": [
     "RECENT_SESSION_GAPS"
   ],
-  "missing_open_session_m15": 74,
-  "recent_missing_open_session_m15": 62,
+  "missing_open_session_m15": 82,
+  "recent_missing_open_session_m15": 8,
   "recent_gap_timestamps": [
-    "2026-12-25T06:15:00Z",
-    "2026-12-25T06:30:00Z",
-    "2026-12-25T06:45:00Z",
-    "2026-12-25T07:00:00Z",
-    "2026-12-25T07:15:00Z",
-    "2026-12-25T07:30:00Z",
-    "2026-12-25T08:00:00Z",
-    "2026-12-25T08:15:00Z",
-    "2026-12-25T08:30:00Z",
-    "2026-12-25T08:45:00Z",
-    "2026-12-25T09:00:00Z",
-    "2026-12-25T09:15:00Z",
-    "2026-12-25T09:30:00Z",
-    "2026-12-25T09:45:00Z",
-    "2026-12-25T10:00:00Z",
-    "2026-12-25T10:15:00Z",
-    "2026-12-25T10:30:00Z",
-    "2026-12-25T10:45:00Z",
-    "2026-12-25T11:00:00Z",
-    "2026-12-25T11:15:00Z",
-    "2026-12-25T11:30:00Z",
-    "2026-12-25T11:45:00Z",
-    "2026-12-25T12:00:00Z",
-    "2026-12-25T12:15:00Z",
-    "2026-12-25T12:30:00Z",
-    "2026-12-25T12:45:00Z",
-    "2026-12-25T13:00:00Z",
-    "2026-12-25T13:15:00Z",
-    "2026-12-25T13:30:00Z",
-    "2026-12-25T13:45:00Z",
-    "2026-12-25T14:00:00Z",
-    "2026-12-25T14:15:00Z",
-    "2026-12-25T14:30:00Z",
-    "2026-12-25T14:45:00Z",
-    "2026-12-25T15:00:00Z",
-    "2026-12-25T15:15:00Z",
-    "2026-12-25T15:30:00Z",
-    "2026-12-25T15:45:00Z",
-    "2026-12-25T16:00:00Z",
-    "2026-12-25T16:15:00Z",
-    "2026-12-25T16:30:00Z",
-    "2026-12-25T16:45:00Z",
-    "2026-12-25T17:00:00Z",
-    "2026-12-25T17:15:00Z",
-    "2026-12-25T17:30:00Z",
-    "2026-12-25T17:45:00Z",
-    "2026-12-25T18:00:00Z",
-    "2026-12-25T18:15:00Z",
-    "2026-12-25T18:30:00Z",
-    "2026-12-25T18:45:00Z",
-    "2026-12-25T19:00:00Z",
-    "2026-12-25T19:15:00Z",
-    "2026-12-25T19:30:00Z",
-    "2026-12-25T19:45:00Z",
-    "2026-12-25T20:00:00Z",
-    "2026-12-25T20:15:00Z",
-    "2026-12-25T20:30:00Z",
-    "2026-12-25T20:45:00Z",
-    "2026-12-25T21:00:00Z",
-    "2026-12-25T21:15:00Z",
-    "2026-12-25T21:30:00Z",
-    "2026-12-25T21:45:00Z"
+    "2026-12-27T22:00:00Z",
+    "2026-12-27T22:15:00Z",
+    "2026-12-27T22:30:00Z",
+    "2026-12-27T22:45:00Z",
+    "2026-12-27T23:00:00Z",
+    "2026-12-27T23:15:00Z",
+    "2026-12-27T23:30:00Z",
+    "2026-12-27T23:45:00Z"
   ],
   "excluded_incomplete_buckets": {
     "H1": 4,
@@ -104,27 +50,32 @@
     "attempts": [
       {
         "host": "query1",
-        "count": 508,
-        "latest": "2026-12-25T22:15:00Z"
+        "count": 511,
+        "latest": "2026-12-28T00:30:00Z"
       },
       {
         "host": "query2",
-        "count": 508,
-        "latest": "2026-12-25T22:15:00Z"
+        "count": 511,
+        "latest": "2026-12-28T00:30:00Z"
       }
     ],
     "source_responded": true,
-    "source_latest": "2026-12-25T22:15:00Z",
+    "source_latest": "2026-12-28T00:30:00Z",
     "revisions_not_overwritten": 0,
-    "new_rows": 2,
+    "new_rows": 3,
     "independent_reference": {
       "provider": "Dukascopy",
       "documentation_url": "https://wiki.dukascopy.com/en/development/data-export",
       "attempts": [
         {
-          "source_url": "https://www.dukascopy.com/datafeed/EURUSD/2026/11/25/20h_ticks.bi5",
-          "count": 0,
-          "state": "NO_COMPLETE_BARS"
+          "source_url": "https://www.dukascopy.com/datafeed/EURUSD/2026/11/27/22h_ticks.bi5",
+          "count": 3,
+          "state": "OK"
+        },
+        {
+          "source_url": "https://www.dukascopy.com/datafeed/EURUSD/2026/11/27/23h_ticks.bi5",
+          "count": 4,
+          "state": "OK"
         },
         {
           "source_url": "https://www.dukascopy.com/datafeed/EURUSD/2026/11/25/21h_ticks.bi5",
@@ -132,23 +83,18 @@
           "state": "NO_COMPLETE_BARS"
         },
         {
-          "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/25/20h_ticks.bi5",
-          "state": "UNAVAILABLE",
-          "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
-        },
-        {
-          "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/25/21h_ticks.bi5",
-          "state": "UNAVAILABLE",
-          "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+          "source_url": "https://www.dukascopy.com/datafeed/EURUSD/2026/11/25/20h_ticks.bi5",
+          "count": 0,
+          "state": "NO_COMPLETE_BARS"
         }
       ],
-      "count": 94,
-      "new_rows": 0,
-      "latest_utc": "2026-12-25T01:30:00Z",
-      "source_latest_utc": null,
-      "source_responded": false,
+      "count": 101,
+      "new_rows": 7,
+      "latest_utc": "2026-12-27T23:45:00Z",
+      "source_latest_utc": "2026-12-27T23:45:00Z",
+      "source_responded": true,
       "price_basis": "midpoint, tick-derived; volume not comparable",
-      "checked_at_utc": "2026-12-26T01:49:49Z",
+      "checked_at_utc": "2026-12-28T00:58:26Z",
       "overlap": {
         "overlap_count": 0,
         "median_close_difference_pips": null,
@@ -160,16 +106,20 @@
           "single_max_pips": 15.0
         }
       },
-      "source_age_minutes": null,
-      "cached_age_minutes": 1459.8,
-      "status": "UNAVAILABLE",
+      "source_age_minutes": 73.4,
+      "cached_age_minutes": 73.4,
+      "status": "UNQUALIFIED",
       "fallback_rows_added": 0
     },
     "independent_quote": {
-      "status": "UNAVAILABLE",
+      "status": "FRESH",
       "source_url": "https://biquote.io/api/EURUSD?allowStale=false",
-      "error": "HTTPError: HTTP Error 404: Not Found",
-      "retrieved_utc": "2026-12-26T01:49:49Z"
+      "provider": "ScoreCM.com",
+      "observed_utc": "2026-12-28T00:58:26Z",
+      "retrieved_utc": "2026-12-28T00:58:27Z",
+      "age_seconds": 1,
+      "mid": 1.070915,
+      "note": "Single provider indicative quote, not candle, not execution price"
     }
   },
   "source": "Yahoo Finance indicative; qualified Dukascopy midpoint gap fallback when available",
