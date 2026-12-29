@@ -1,17 +1,13 @@
 {
   "version": "V3",
   "collector_revision": 3,
-  "retrieved_at_utc": "2026-12-28T16:24:01Z",
+  "retrieved_at_utc": "2026-12-29T00:43:20Z",
   "sources": {
     "US2Y": {
       "status": "OK",
       "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",
-      "observed_at_utc": "2026-12-28T16:24:01Z",
+      "observed_at_utc": "2026-12-29T00:43:19Z",
       "rows": [
-        {
-          "date": "2026-12-04",
-          "percent": 4.79
-        },
         {
           "date": "2026-12-07",
           "percent": 4.79
@@ -67,11 +63,15 @@
         {
           "date": "2026-12-24",
           "percent": 4.85
+        },
+        {
+          "date": "2026-12-28",
+          "percent": 4.85
         }
       ],
       "fallback_from": {
         "status": "UNAVAILABLE",
-        "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2&cosd=2026-11-13",
+        "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2&cosd=2026-11-14",
         "errors": [
           "TimeoutError: The read operation timed out",
           "TimeoutError: The read operation timed out"
@@ -81,12 +81,8 @@
     "US10Y": {
       "status": "OK",
       "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",
-      "observed_at_utc": "2026-12-28T16:24:01Z",
+      "observed_at_utc": "2026-12-29T00:43:19Z",
       "rows": [
-        {
-          "date": "2026-12-04",
-          "percent": 5.01
-        },
         {
           "date": "2026-12-07",
           "percent": 5.01
@@ -142,11 +138,15 @@
         {
           "date": "2026-12-24",
           "percent": 5.04
+        },
+        {
+          "date": "2026-12-28",
+          "percent": 5.04
         }
       ],
       "fallback_from": {
         "status": "UNAVAILABLE",
-        "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2026-11-13",
+        "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2026-11-14",
         "errors": [
           "TimeoutError: The read operation timed out",
           "TimeoutError: The read operation timed out"
@@ -155,8 +155,8 @@
     },
     "DE2Y": {
       "status": "OK",
-      "source": "https://api.statistiken.bundesbank.de/rest/data/BBSSY/D.REN.EUR.A610.000000WT0202.A?format=csv&lang=en&startPeriod=2026-11-13",
-      "observed_at_utc": "2026-12-28T16:23:25Z",
+      "source": "https://api.statistiken.bundesbank.de/rest/data/BBSSY/D.REN.EUR.A610.000000WT0202.A?format=csv&lang=en&startPeriod=2026-11-14",
+      "observed_at_utc": "2026-12-29T00:42:44Z",
       "rows": [
         {
           "date": "2026-12-04",
@@ -222,8 +222,8 @@
     },
     "DE10Y": {
       "status": "OK",
-      "source": "https://api.statistiken.bundesbank.de/rest/data/BBSSY/D.REN.EUR.A630.000000WT1010.A?format=csv&lang=en&startPeriod=2026-11-13",
-      "observed_at_utc": "2026-12-28T16:23:25Z",
+      "source": "https://api.statistiken.bundesbank.de/rest/data/BBSSY/D.REN.EUR.A630.000000WT1010.A?format=csv&lang=en&startPeriod=2026-11-14",
+      "observed_at_utc": "2026-12-29T00:42:44Z",
       "rows": [
         {
           "date": "2026-12-04",
@@ -290,7 +290,7 @@
     "COT": {
       "status": "OK",
       "source": "https://publicreporting.cftc.gov/resource/6dca-aqww.json?%24where=cftc_contract_market_code%3D%27099741%27&%24order=report_date_as_yyyy_mm_dd+DESC&%24limit=4",
-      "observed_at_utc": "2026-12-28T16:23:25Z",
+      "observed_at_utc": "2026-12-29T00:42:44Z",
       "rows": [
         {
           "positions_date": "2026-12-21",
@@ -384,7 +384,7 @@
       ],
       "observation_month": "2026-11",
       "api_source": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
-      "retrieved_at_utc": "2026-12-28T16:24:01Z"
+      "retrieved_at_utc": "2026-12-29T00:43:20Z"
     },
     "BLS_EMPLOYMENT": {
       "status": "OK",
@@ -414,7 +414,7 @@
       ],
       "observation_month": "2026-11",
       "api_source": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
-      "retrieved_at_utc": "2026-12-28T16:24:01Z"
+      "retrieved_at_utc": "2026-12-29T00:43:20Z"
     }
   },
   "note": "Daily observations and weekly COT, not live yields. COT actual publication timestamp not inferred; scheduled date and first observation distinguish provenance. BLS release dates and observation months separately reported; series fallback may lack publication time. News and central bank releases verified separately by scheduled task."
