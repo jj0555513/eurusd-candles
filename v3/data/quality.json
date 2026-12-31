@@ -1,17 +1,17 @@
 {
   "version": "V3",
   "start_utc": "2026-12-17T21:00:00Z",
-  "validated_at_utc": "2026-12-31T03:55:29Z",
+  "validated_at_utc": "2026-12-31T12:09:49Z",
   "status": "PASS",
   "freshness_status": "PASS",
   "market_open_approx": true,
   "freshness_limit_minutes": 90,
-  "last_m15_utc": "2026-12-31T03:30:00Z",
-  "m15_age_minutes": 25.5,
+  "last_m15_utc": "2026-12-31T11:45:00Z",
+  "m15_age_minutes": 24.8,
   "counts": {
-    "M15": 813,
-    "H1": 200,
-    "H4": 47,
+    "M15": 846,
+    "H1": 209,
+    "H4": 50,
     "D1": 6
   },
   "minimum_bars": {
@@ -39,61 +39,46 @@
     "attempts": [
       {
         "host": "query1",
-        "count": 808,
-        "latest": "2026-12-31T03:30:00Z"
-      },
-      {
-        "host": "query2",
-        "count": 808,
-        "latest": "2026-12-31T03:30:00Z"
+        "count": 844,
+        "latest": "2026-12-31T11:45:00Z"
       }
     ],
     "source_responded": true,
-    "source_latest": "2026-12-31T03:30:00Z",
-    "revisions_not_overwritten": 2,
-    "new_rows": 17,
+    "source_latest": "2026-12-31T11:45:00Z",
+    "revisions_not_overwritten": 3,
+    "new_rows": 33,
     "independent_reference": {
       "provider": "Dukascopy",
       "documentation_url": "https://wiki.dukascopy.com/en/development/data-export",
       "attempts": [
         {
-          "source_url": "https://www.dukascopy.com/datafeed/EURUSD/2026/11/31/01h_ticks.bi5",
+          "source_url": "https://www.dukascopy.com/datafeed/EURUSD/2026/11/31/10h_ticks.bi5",
           "state": "UNAVAILABLE",
           "error": "TimeoutError: The read operation timed out"
         },
         {
-          "source_url": "https://www.dukascopy.com/datafeed/EURUSD/2026/11/31/02h_ticks.bi5",
+          "source_url": "https://www.dukascopy.com/datafeed/EURUSD/2026/11/31/11h_ticks.bi5",
           "state": "UNAVAILABLE",
           "error": "TimeoutError: The read operation timed out"
         },
         {
-          "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/31/01h_ticks.bi5",
+          "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/31/10h_ticks.bi5",
           "state": "UNAVAILABLE",
-          "error": "TimeoutError: The read operation timed out"
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
         },
         {
-          "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/31/02h_ticks.bi5",
-          "count": 4,
-          "state": "OK"
-        },
-        {
-          "source_url": "https://www.dukascopy.com/datafeed/EURUSD/2026/11/31/00h_ticks.bi5",
-          "count": 4,
-          "state": "OK"
-        },
-        {
-          "source_url": "https://www.dukascopy.com/datafeed/EURUSD/2026/11/30/23h_ticks.bi5",
-          "count": 4,
-          "state": "OK"
+          "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/31/11h_ticks.bi5",
+          "state": "UNAVAILABLE",
+          "error": "HTTPError: HTTP Error 503: Service Unavailable"
         }
       ],
       "count": 113,
-      "new_rows": 12,
+      "new_rows": 0,
       "latest_utc": "2026-12-31T02:45:00Z",
-      "source_latest_utc": "2026-12-31T02:45:00Z",
-      "source_responded": true,
+      "source_latest_utc": null,
+      "source_responded": false,
       "price_basis": "midpoint, tick-derived; volume not comparable",
-      "checked_at_utc": "2026-12-31T03:55:27Z",
+      "checked_at_utc": "2026-12-31T12:09:48Z",
       "overlap": {
         "overlap_count": 10,
         "median_close_difference_pips": 2.994,
@@ -105,19 +90,19 @@
           "single_max_pips": 15.0
         }
       },
-      "source_age_minutes": 70.5,
-      "cached_age_minutes": 70.5,
-      "status": "QUALIFIED_FRESH",
-      "fallback_rows_added": 2
+      "source_age_minutes": null,
+      "cached_age_minutes": 564.8,
+      "status": "UNAVAILABLE",
+      "fallback_rows_added": 0
     },
     "independent_quote": {
       "status": "FRESH",
       "source_url": "https://biquote.io/api/EURUSD?allowStale=false",
       "provider": "arwenprime.com",
-      "observed_utc": "2026-12-31T03:55:13Z",
-      "retrieved_utc": "2026-12-31T03:55:29Z",
-      "age_seconds": 16,
-      "mid": 1.059225,
+      "observed_utc": "2026-12-31T12:09:48Z",
+      "retrieved_utc": "2026-12-31T12:09:49Z",
+      "age_seconds": 1,
+      "mid": 1.058655,
       "note": "Single provider indicative quote, not candle, not execution price"
     }
   },
