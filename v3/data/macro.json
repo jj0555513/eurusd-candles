@@ -1,7 +1,7 @@
 {
   "version": "V3",
   "collector_revision": 3,
-  "retrieved_at_utc": "2027-01-01T16:57:27Z",
+  "retrieved_at_utc": "2027-01-01T22:41:00Z",
   "sources": {
     "US2Y": {
       "status": "UNAVAILABLE",
@@ -24,7 +24,7 @@
     "DE2Y": {
       "status": "OK",
       "source": "https://api.statistiken.bundesbank.de/rest/data/BBSSY/D.REN.EUR.A610.000000WT0202.A?format=csv&lang=en&startPeriod=2026-11-17",
-      "observed_at_utc": "2027-01-01T16:56:52Z",
+      "observed_at_utc": "2027-01-01T22:40:24Z",
       "rows": [
         {
           "date": "2026-12-08",
@@ -91,7 +91,7 @@
     "DE10Y": {
       "status": "OK",
       "source": "https://api.statistiken.bundesbank.de/rest/data/BBSSY/D.REN.EUR.A630.000000WT1010.A?format=csv&lang=en&startPeriod=2026-11-17",
-      "observed_at_utc": "2027-01-01T16:56:52Z",
+      "observed_at_utc": "2027-01-01T22:40:24Z",
       "rows": [
         {
           "date": "2026-12-08",
@@ -158,7 +158,7 @@
     "COT": {
       "status": "OK",
       "source": "https://publicreporting.cftc.gov/resource/6dca-aqww.json?%24where=cftc_contract_market_code%3D%27099741%27&%24order=report_date_as_yyyy_mm_dd+DESC&%24limit=4",
-      "observed_at_utc": "2027-01-01T16:56:51Z",
+      "observed_at_utc": "2027-01-01T22:40:24Z",
       "rows": [
         {
           "positions_date": "2026-12-28",
@@ -252,7 +252,7 @@
       ],
       "observation_month": "2026-11",
       "api_source": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
-      "retrieved_at_utc": "2027-01-01T16:57:27Z"
+      "retrieved_at_utc": "2027-01-01T22:41:00Z"
     },
     "BLS_EMPLOYMENT": {
       "status": "OK",
@@ -282,7 +282,7 @@
       ],
       "observation_month": "2026-11",
       "api_source": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
-      "retrieved_at_utc": "2027-01-01T16:57:27Z"
+      "retrieved_at_utc": "2027-01-01T22:41:00Z"
     }
   },
   "note": "Daily observations and weekly COT, not live yields. COT actual publication timestamp not inferred; scheduled date and first observation distinguish provenance. BLS release dates and observation months separately reported; series fallback may lack publication time. News and central bank releases verified separately by scheduled task."
